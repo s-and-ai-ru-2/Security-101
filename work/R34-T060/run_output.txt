@@ -1,0 +1,67 @@
+## Tool versions
+Python: 3.9.6
+
+## Invocation
+python3 -m unittest discover -s ./applied-labs/r34-t060 -p "test_*.py" -v
+
+## Test output
+test_approaches_agree_for_all_scenarios (test_example.TestApproachComparison) ... ok
+test_table_raises_for_unknown_id (test_example.TestApproachComparison) ... ok
+test_all_fields_whitespace_counts_as_missing (test_example.TestBoundaryAndEdgeCases) ... ok
+test_check_all_returns_three_results (test_example.TestBoundaryAndEdgeCases) ... ok
+test_empty_scenario_reports_all_missing_fields (test_example.TestBoundaryAndEdgeCases) ... ok
+test_unrecognised_threat_gives_unrecognised_consistent (test_example.TestBoundaryAndEdgeCases) ... ok
+test_complete (test_example.TestCompleteScenarioPasses) ... ok
+test_consistent (test_example.TestCompleteScenarioPasses) ... ok
+test_no_issues (test_example.TestCompleteScenarioPasses) ... ok
+test_wrong_control_relevance_detected (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_wrong_expectation_differs_from_actual (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_asset_issue_reported (test_example.TestMissingAssetFails) ... ok
+test_has_issues (test_example.TestMissingAssetFails) ... ok
+test_not_complete (test_example.TestMissingAssetFails) ... ok
+test_complete (test_example.TestUnrelatedControlFlaggedForReview) ... ok
+test_flagged_in_issues (test_example.TestUnrelatedControlFlaggedForReview) ... ok
+test_inconsistent (test_example.TestUnrelatedControlFlaggedForReview) ... ok
+----------------------------------------------------------------------
+Ran 17 tests in 0.000s
+OK
+
+## CLI output (python3 applied-labs/r34-t060/example.py)
+============================================================
+Approach A — Direct implementation
+============================================================
+  [PASS] S1: complete=True, consistent=True
+  [FAIL/REVIEW] S2: complete=False, consistent=True
+         ⚠  Missing required field: 'asset'
+  [FAIL/REVIEW] S3: complete=True, consistent=False
+         ⚠  Control 'Annual fire-drill evacuation procedure' is not related to threat 'Credential stuffing attack over HTTP login endpoint' — flagged for review
+============================================================
+Approach B — Expected-result table
+============================================================
+  [PASS] S1: complete=True, consistent=True
+  [FAIL/REVIEW] S2: complete=False, consistent=True
+  [FAIL/REVIEW] S3: complete=True, consistent=False
+
+Both approaches use identical inputs (SCENARIOS fixture).
+Simulation: relevance is checked by a local keyword table, not an AI model.
+
+## Inputs vs expected vs actual
+
+Scenario S1 (complete, consistent):
+  Input:    asset="Internal network topology", threat="Unauthorised port scanning ...",
+            control="Stateful firewall blocking unsolicited inbound probes"
+  Expected: complete=True, consistent=True, issues=[]
+  Actual:   complete=True, consistent=True, issues=[]   ✓
+
+Scenario S2 (missing asset):
+  Input:    asset="", threat="Man-in-the-middle attack on unencrypted traffic",
+            control="TLS 1.3 encryption in transit"
+  Expected: complete=False, issues contains "asset"
+  Actual:   complete=False, issues=["Missing required field: 'asset'"]   ✓
+
+Scenario S3 (unrelated control):
+  Input:    asset="Employee credentials ...", threat="Credential stuffing attack ...",
+            control="Annual fire-drill evacuation procedure"
+  Expected: complete=True, consistent=False, issues mention "review"
+  Actual:   complete=True, consistent=False,
+            issues=["Control '...' is not related to threat '...' — flagged for review"]   ✓
