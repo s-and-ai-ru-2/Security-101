@@ -1,0 +1,81 @@
+## Tool versions
+Python: 3.9.6
+ipaddress: Python standard library (no external package)
+
+## Invocation
+python3 -m unittest discover -s ./applied-labs/r34-t058 -p "test_*.py" -v
+
+## Test output
+test_broadcast_address_of_slash24_is_allowed (test_example.TestBoundaryCases) ... ok
+test_custom_network_allow (test_example.TestBoundaryCases) ... ok
+test_custom_network_deny (test_example.TestBoundaryCases) ... ok
+test_first_address_outside_slash24_is_denied (test_example.TestBoundaryCases) ... ok
+test_fixture_batch_length (test_example.TestBoundaryCases) ... ok
+test_last_host_in_slash24_is_allowed (test_example.TestBoundaryCases) ... ok
+test_network_address_of_slash24_is_allowed (test_example.TestBoundaryCases) ... ok
+test_allow_result_has_no_error (test_example.TestClassificationResultProperties) ... ok
+test_deny_result_has_no_error (test_example.TestClassificationResultProperties) ... ok
+test_invalid_result_has_no_network (test_example.TestClassificationResultProperties) ... ok
+test_raw_field_preserved (test_example.TestClassificationResultProperties) ... ok
+test_repr_contains_verdict (test_example.TestClassificationResultProperties) ... ok
+test_injected_malformed_is_not_allow (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_valid_address_is_not_invalid (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_wrong_verdict_for_allowed_address_differs (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_wrong_verdict_for_denied_address_differs (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_invalid_entry_is_marked_invalid (test_example.TestFailureAndRecovery) ... ok
+test_invalid_results_carry_error_explanation (test_example.TestFailureAndRecovery) ... ok
+test_missing_data_entry_is_invalid (test_example.TestFailureAndRecovery) ... ok
+test_no_exception_propagates (test_example.TestFailureAndRecovery) ... ok
+test_recovery_after_first_invalid (test_example.TestFailureAndRecovery) ... ok
+test_recovery_after_second_invalid (test_example.TestFailureAndRecovery) ... ok
+test_result_count_equals_input_count (test_example.TestFailureAndRecovery) ... ok
+test_valid_entries_before_invalid_are_correct (test_example.TestFailureAndRecovery) ... ok
+test_alpha_in_octet (test_example.TestMalformedInputs) ... ok
+test_empty_string (test_example.TestMalformedInputs) ... ok
+test_error_contains_valueerror_or_description (test_example.TestMalformedInputs) ... ok
+test_negative_octet (test_example.TestMalformedInputs) ... ok
+test_out_of_range_octet (test_example.TestMalformedInputs) ... ok
+test_partial_address (test_example.TestMalformedInputs) ... ok
+test_whitespace_only (test_example.TestMalformedInputs) ... ok
+test_192_0_2_1_is_allowed (test_example.TestNamedContractCases) ... ok
+test_192_0_2_1_reports_correct_network (test_example.TestNamedContractCases) ... ok
+test_198_51_100_1_is_denied (test_example.TestNamedContractCases) ... ok
+test_198_51_100_1_reports_correct_network (test_example.TestNamedContractCases) ... ok
+test_malformed_error_is_explained (test_example.TestNamedContractCases) ... ok
+test_malformed_string_is_invalid (test_example.TestNamedContractCases) ... ok
+----------------------------------------------------------------------
+Ran 37 tests in 0.001s
+OK
+
+## CLI output (python3 applied-labs/r34-t058/example.py)
+======================================================================
+Network-range classification — failure and recovery (R34-T058)
+Lesson: 3.1 Networking key concepts
+======================================================================
+All addresses are local fixtures (RFC 5737 TEST-NET ranges).
+No scanning is performed. Standard library ipaddress only.
+
+  Allowlisted network: 192.0.2.0/24
+
+  ✓ ALLOW    192.0.2.1             → in 192.0.2.0/24
+  ✗ DENY     198.51.100.1          → in 192.0.2.0/24
+  ⚠ INVALID  'not-an-ip'           → ValueError from ipaddress.ip_address(): 'not-an-ip' does not appear to be an IPv4 or IPv6 address
+  ⚠ INVALID  ''                    → Empty or whitespace-only address: nothing to parse.
+  ⚠ INVALID  '999.0.0.1'           → ValueError from ipaddress.ip_address(): '999.0.0.1' does not appear to be an IPv4 or IPv6 address
+  ✓ ALLOW    192.0.2.254           → in 192.0.2.0/24
+  ✗ DENY     192.0.3.1             → in 192.0.2.0/24
+
+Failure and recovery demonstration:
+  First invalid entry : 'not-an-ip'
+  Error explanation   : ValueError from ipaddress.ip_address(): 'not-an-ip' does not appear to be an IPv4 or IPv6 address
+  Recovery — next valid result: '192.0.2.254' → ALLOW
+
+## Inputs vs expected vs actual
+
+192.0.2.1   | Expected: ALLOW   | Actual: ALLOW   ✓
+198.51.100.1| Expected: DENY    | Actual: DENY    ✓
+not-an-ip   | Expected: INVALID | Actual: INVALID ✓  error explained
+(empty)     | Expected: INVALID | Actual: INVALID ✓  error explained
+999.0.0.1   | Expected: INVALID | Actual: INVALID ✓  error explained
+192.0.2.254 | Expected: ALLOW   | Actual: ALLOW   ✓  (boundary)
+192.0.3.1   | Expected: DENY    | Actual: DENY    ✓  (boundary)
