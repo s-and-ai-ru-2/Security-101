@@ -1,0 +1,46 @@
+## Tool versions
+Python: 3.9.6
+(Python standard library only — no external packages)
+
+## Invocation
+python3 -m unittest discover -s ./applied-labs/r34-t056 -p "test_*.py" -v
+
+## Test output
+Ran 36 tests in 0.001s
+OK
+
+## CLI output (python3 applied-labs/r34-t056/example.py)
+=================================================================
+Classification evaluation — refactor teaching example (R34-T056)
+Lesson: 7.1 Data security key concepts
+=================================================================
+  y_true = [1, 1, 0, 0]
+  y_pred = [1, 0, 1, 0]
+
+  Confusion matrix:  TP=1  FN=1  FP=1  TN=1
+  Precision:         0.500
+  Recall:            0.500
+
+  Zero-denominator policy (y_pred all-zero):
+    y_pred = [0, 0, 0, 0]
+    TP+FP  = 0  → precision = 0.000  (documented: 0.0)
+
+  v1 == v2 on fixture: True
+
+Simulation: Python built-ins only. No model, external service or GPU.
+
+## Inputs vs expected vs actual
+
+Fixture y_true=[1,1,0,0], y_pred=[1,0,1,0]:
+  TP  | Expected: 1    | Actual: 1    ✓
+  FN  | Expected: 1    | Actual: 1    ✓
+  FP  | Expected: 1    | Actual: 1    ✓
+  TN  | Expected: 1    | Actual: 1    ✓
+  P   | Expected: 0.5  | Actual: 0.5  ✓
+  R   | Expected: 0.5  | Actual: 0.5  ✓
+
+Zero-denominator policy (y_pred all-zero):
+  precision | Expected: 0.0 | Actual: 0.0  ✓
+
+Refactor equivalence:
+  v1 == v2 on all 7 boundary cases | Expected: True | Actual: True ✓
