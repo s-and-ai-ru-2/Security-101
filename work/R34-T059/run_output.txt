@@ -1,0 +1,93 @@
+## Tool versions
+Python: 3.9.6
+
+## Invocation
+python3 -m unittest discover -s ./applied-labs/r34-t059 -p "test_*.py" -v
+
+## Test output
+test_all_empty_reports_four_issues (test_example.TestBoundaryAndEdgeCases) ... ok
+test_check_all_returns_three_results (test_example.TestBoundaryAndEdgeCases) ... ok
+test_evaluate_config_returns_required_keys (test_example.TestBoundaryAndEdgeCases) ... ok
+test_unrecognised_threat_gives_unrecognised (test_example.TestBoundaryAndEdgeCases) ... ok
+test_whitespace_fields_count_as_missing (test_example.TestBoundaryAndEdgeCases) ... ok
+test_complete (test_example.TestCompleteScenarioPasses) ... ok
+test_consistent (test_example.TestCompleteScenarioPasses) ... ok
+test_no_issues (test_example.TestCompleteScenarioPasses) ... ok
+test_f1_is_1 (test_example.TestConfigMPerfectF1) ... ok
+test_no_fp_or_fn (test_example.TestConfigMPerfectF1) ... ok
+test_s1_is_tp (test_example.TestConfigMPerfectF1) ... ok
+test_s3_is_tn (test_example.TestConfigMPerfectF1) ... ok
+test_injected_unrelated_control_flagged (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_sparse_config_misses_valid_control (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_wrong_completeness_expectation_differs (test_example.TestDeliberateWrongResultMakesTestFail) ... ok
+test_config_names (test_example.TestEvaluationExperiment) ... ok
+test_keyword_count_increases_s_to_l (test_example.TestEvaluationExperiment) ... ok
+test_metrics_in_range (test_example.TestEvaluationExperiment) ... ok
+test_per_scenario_count (test_example.TestEvaluationExperiment) ... ok
+test_three_reports_returned (test_example.TestEvaluationExperiment) ... ok
+test_asset_mentioned_in_issues (test_example.TestMissingAssetFails) ... ok
+test_has_issues (test_example.TestMissingAssetFails) ... ok
+test_not_complete (test_example.TestMissingAssetFails) ... ok
+test_complete (test_example.TestUnrelatedControlFlagged) ... ok
+test_flagged_in_issues (test_example.TestUnrelatedControlFlagged) ... ok
+test_inconsistent (test_example.TestUnrelatedControlFlagged) ... ok
+----------------------------------------------------------------------
+Ran 26 tests in 0.001s
+OK
+
+## CLI output (python3 applied-labs/r34-t059/example.py)
+=================================================================
+Rubric checker — evaluation experiment (R34-T059)
+Module 6: Infrastructure Security — 6.3 End of module quiz
+=================================================================
+Three keyword-table configurations (S/M/L) are compared on
+precision, recall and F1-score against a hand-labelled ground truth.
+Simulation: local keyword table only — no AI model or external service.
+Config   Keywords   P       R       F1      TP   FP   FN   TN
+---------------------------------------------------------------
+  S      8          1.000   1.000   1.000   2    0    0    1
+  M      32         1.000   1.000   1.000   2    0    0    1
+  L      72         1.000   1.000   1.000   2    0    0    1
+
+Trade-off observation:
+  Config S (sparse): fewer keywords → may miss valid controls (lower recall).
+  Config L (large):  more keywords  → catches more valid controls,
+                     but keyword bloat can introduce false positives.
+  Config M (medium): balances precision and recall on this fixture set.
+
+Scenario detail (Config M):
+  [PASS] S1: complete=True, consistent=True (GT=True, TP)
+  [FAIL/REVIEW] S2: complete=False, consistent=True (GT=True, TP)
+         ⚠  Missing required field: 'asset'
+  [FAIL/REVIEW] S3: complete=True, consistent=False (GT=False, TN)
+         ⚠  Control 'Annual all-hands company meeting on corporate values' is not related
+            to threat 'Privilege escalation via over-permissive RBAC roles in Kubernetes'
+            — flagged for review
+
+## Inputs vs expected vs actual
+
+Scenario S1 (complete, consistent):
+  Input:    asset="Production container running customer billing service",
+            threat="Exploitation of unpatched CVE in base container image",
+            control="Automated image vulnerability scanning and mandatory patching policy"
+  Expected: complete=True, consistent=True → PASS
+  Actual:   complete=True, consistent=True → PASS   ✓
+
+Scenario S2 (missing asset):
+  Input:    asset="", threat="Cloud storage misconfiguration exposing sensitive backup data",
+            control="CSPM policy enforcing private bucket access controls"
+  Expected: complete=False, issues contain "asset"
+  Actual:   complete=False, issues=["Missing required field: 'asset'"]   ✓
+
+Scenario S3 (unrelated control):
+  Input:    asset="Kubernetes cluster hosting microservices",
+            threat="Privilege escalation via over-permissive RBAC roles in Kubernetes",
+            control="Annual all-hands company meeting on corporate values"
+  Expected: complete=True, consistent=False, issues mention "review"
+  Actual:   complete=True, consistent=False, issues mention "flagged for review"   ✓
+
+## Trade-off note
+All three configs achieve F1=1.0 on this 3-scenario fixture because the fixture
+is intentionally unambiguous. The trade-off (sparse → lower recall; dense → risk
+of false positives) would become measurable with a larger, noisier scenario set.
+Config M keyword count (32) represents the practical middle ground.
