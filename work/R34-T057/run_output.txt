@@ -1,0 +1,42 @@
+## Tool versions
+Python: 3.9.6
+json: Python standard library
+
+## Invocation
+python3 -m unittest discover -s ./applied-labs/r34-t057 -p "test_*.py" -v
+
+## Test output
+Ran 41 tests in 0.001s
+OK
+
+(Full verbose output — all 41 tests passed, see test_example.py for test names)
+
+## CLI output (python3 applied-labs/r34-t057/example.py)
+=================================================================
+Typed tool dispatch — scenario assessment (R34-T057)
+Lesson: 8.2 AI security capabilities
+=================================================================
+Dispatcher: local allowlist + numeric validation + finite-result check.
+Simulation: Python arithmetic only. No AI model or external service.
+
+  OK    add(a=2, b=3)                            → result=5.0
+  OK    multiply(a=2, b=3)                       → result=6.0
+  ERROR unknown(a=1, b=2)                        → error="unknown tool: 'unknown'"
+  ERROR add(a='x', b=3)                          → error="argument 'a' must be numeric (int or float), got 'str': 'x'"
+
+Scenario-assessment questions:
+  Q1 (predict output)  add(0, -5)        → result=-5.0  error=None
+  Q2 (diagnose fail)   add('2', 3)       → result=None  error="argument 'a' must be numeric (int or float), got 'str': '2'"
+  Q3 (boundary policy) add(1e308,1e308)  → result=None  error="tool 'add' returned a non-finite value (inf); result rejected by boundary policy"
+
+All three questions have executable checks in test_example.py.
+
+## Inputs vs expected vs actual
+
+add(2, 3)         | Expected: result=5,    error=None  | Actual: result=5.0,   error=None  ✓
+multiply(2, 3)    | Expected: result=6,    error=None  | Actual: result=6.0,   error=None  ✓
+unknown(1, 2)     | Expected: result=None, error!None  | Actual: result=None,  error set   ✓
+add("x", 3)       | Expected: result=None, error names 'a' | Actual: error names 'a'     ✓
+add(0, -5)  [Q1]  | Expected: result=-5,   error=None  | Actual: result=-5.0,  error=None  ✓
+add("2", 3) [Q2]  | Expected: result=None, error names 'a' | Actual: error names 'a'     ✓
+add(1e308,1e308) [Q3] | Expected: result=None, error mentions non-finite | Actual: ✓
