@@ -1,0 +1,46 @@
+{
+  "task_id": "R34-T051",
+  "branch": "student/2601010041/R34-T051",
+  "versions": {
+    "python": "3.9.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "sample_inputs_and_expected_results": [
+    {
+      "case": "complete_scenario",
+      "input": {
+        "title": "Prompt Injection in Tool Execution",
+        "threat_actor": "Untrusted External Input",
+        "attack_vector": "Malicious instructions embedded in retrieved content",
+        "impact": "Unauthorized action or sensitive data exposure",
+        "mitigation": "Strict tool allowlisting, input sanitization, and human approval",
+        "severity": "high"
+      },
+      "expected": {
+        "passed": true,
+        "score": 100,
+        "missing_fields": [],
+        "severity": "high"
+      }
+    },
+    {
+      "case": "incomplete_scenario",
+      "input": {
+        "title": "Missing Mitigation Example",
+        "threat_actor": "External Attacker",
+        "severity": "critical"
+      },
+      "expected_passed": false,
+      "expected_missing_field": "mitigation"
+    },
+    {
+      "case": "invalid_severity",
+      "input": {
+        "title": "Bad Severity",
+        "severity": "extreme"
+      },
+      "expected_error": "ValueError"
+    }
+  ]
+}
