@@ -1,0 +1,14 @@
+{
+  "task": "R34-T052",
+  "lesson": "3.2 Networking zero trust architecture.md",
+  "primary_negotiation": {
+    "client_capabilities": ["tools", "resources"],
+    "server_capabilities": ["tools", "prompts"],
+    "expected_negotiated": ["tools"]
+  },
+  "cases": [
+    {"name": "smallest_valid", "client": ["tools", "resources"], "server": ["tools", "prompts"], "invoke": "tools", "action": "ping", "expected_allowed": true},
+    {"name": "boundary_empty_intersection", "client": [], "server": ["tools"], "invoke": "tools", "action": "ping", "expected_allowed": false},
+    {"name": "invalid_unnegotiated_capability", "client": ["tools", "resources"], "server": ["tools", "prompts"], "invoke": "resources", "action": "read", "expected_allowed": false}
+  ]
+}
