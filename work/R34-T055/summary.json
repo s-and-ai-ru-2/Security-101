@@ -1,0 +1,58 @@
+{
+  "task": "R34-T055",
+  "fixtures": [
+    {
+      "scenario_id": "SCN-1-COMPLETE",
+      "asset": "Customer login portal",
+      "threat": "Credential stuffing",
+      "control": "Enforce phishing-resistant MFA and per-IP rate limiting",
+      "residual_risk": "Low residual risk for targeted low-volume credential reuse"
+    },
+    {
+      "scenario_id": "SCN-2-MISSING-ASSET",
+      "asset": null,
+      "threat": "SQL injection",
+      "control": "Use parameterized queries across all search endpoints",
+      "residual_risk": "Medium risk until missing asset scope is clarified"
+    },
+    {
+      "scenario_id": "SCN-3-UNRELATED-CONTROL",
+      "asset": "Analytics report bucket",
+      "threat": "Unauthorized S3 read",
+      "control": "Add dark-mode UI toggle to the frontend navbar",
+      "residual_risk": "High risk because control does not restrict bucket access"
+    }
+  ],
+  "expected_statuses": [
+    "pass",
+    "fail",
+    "flag_for_review"
+  ],
+  "actual_output": [
+    {
+      "scenario_id": "SCN-1-COMPLETE",
+      "status": "pass",
+      "reason": "complete fields and control aligns with named threat",
+      "missing_fields": []
+    },
+    {
+      "scenario_id": "SCN-2-MISSING-ASSET",
+      "status": "fail",
+      "reason": "missing required asset field",
+      "missing_fields": [
+        "asset"
+      ]
+    },
+    {
+      "scenario_id": "SCN-3-UNRELATED-CONTROL",
+      "status": "flag_for_review",
+      "reason": "control 'Add dark-mode UI toggle to the frontend navbar' does not address named threat 'Unauthorized S3 read'",
+      "missing_fields": []
+    }
+  ],
+  "tool_versions": {
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  }
+}
