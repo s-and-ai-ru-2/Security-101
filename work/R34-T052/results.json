@@ -1,0 +1,22 @@
+{
+  "expected": {
+    "negotiated": [
+      "tools"
+    ],
+    "valid_dispatched": true,
+    "boundary_rejected_before_dispatch": true,
+    "invalid_rejected_before_dispatch": true,
+    "unittest_exit_code": 0
+  },
+  "actual": {
+    "negotiated": [
+      "tools"
+    ],
+    "valid_dispatched": true,
+    "boundary_rejected_before_dispatch": true,
+    "invalid_rejected_before_dispatch": true,
+    "server_dispatch_count_unchanged": true,
+    "unittest_exit_code": 0
+  },
+  "match": true
+}
