@@ -1,0 +1,5 @@
+complete_scenario: asset=customer database, threat=SQL injection, control=parameterized queries
+missing_asset: asset="" (empty), threat=cross-site scripting, control=output encoding
+unrelated_control: asset=login page, threat=credential stuffing, control=output encoding
+invalid input: None
+recovery input: complete_scenario again

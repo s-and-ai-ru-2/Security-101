@@ -1,0 +1,5 @@
+complete_scenario -> PASS: all fields present and control matches the threat
+missing_asset -> FAIL: missing or empty field(s): asset
+unrelated_control -> REVIEW: control not recognised as related to the named threat; human review needed
+invalid input (None) -> ERROR: scenario must be a dict with fields: asset, threat, control, residual_risk
+recovery with next valid input -> PASS: all fields present and control matches the threat
