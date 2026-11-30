@@ -1,0 +1,47 @@
+{
+  "scenarios": [
+    {
+      "id": "S1-complete",
+      "asset": "finance team mailboxes",
+      "threat": "phishing",
+      "control": "multi-factor authentication",
+      "residual_risk": "a user may still approve a fraudulent MFA prompt"
+    },
+    {
+      "id": "S2-missing-asset",
+      "asset": "",
+      "threat": "ransomware",
+      "control": "offline backups",
+      "residual_risk": "restore may take a full working day"
+    },
+    {
+      "id": "S3-unrelated-control",
+      "asset": "customer database",
+      "threat": "data leak",
+      "control": "security awareness training",
+      "residual_risk": "an insider could still export records"
+    }
+  ],
+  "expected_results": {
+    "S1-complete": "pass",
+    "S2-missing-asset": "fail",
+    "S3-unrelated-control": "review"
+  },
+  "threat_controls": {
+    "phishing": [
+      "email filtering",
+      "multi-factor authentication",
+      "security awareness training"
+    ],
+    "ransomware": [
+      "endpoint protection",
+      "offline backups",
+      "patch management"
+    ],
+    "data leak": [
+      "access control",
+      "data loss prevention",
+      "encryption"
+    ]
+  }
+}

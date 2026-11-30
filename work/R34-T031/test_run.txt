@@ -1,0 +1,14 @@
+-m unittest discover -s ./applied-labs/r34-t031 -p test_*.py -v
+test_direct_matches_expected_table_on_identical_inputs (test_example.CompareApproachesTests.test_direct_matches_expected_table_on_identical_inputs) ... ok
+test_table_covers_every_scenario (test_example.CompareApproachesTests.test_table_covers_every_scenario) ... ok
+test_checker_is_structural_only (test_example.RubricTests.test_checker_is_structural_only) ... ok
+test_complete_scenario_passes (test_example.RubricTests.test_complete_scenario_passes) ... ok
+test_missing_key_is_treated_like_empty (test_example.RubricTests.test_missing_key_is_treated_like_empty) ... ok
+test_scenario_without_asset_fails (test_example.RubricTests.test_scenario_without_asset_fails) ... ok
+test_unrelated_control_flagged_for_review (test_example.RubricTests.test_unrelated_control_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+exit=0

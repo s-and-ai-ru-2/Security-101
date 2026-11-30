@@ -1,0 +1,5 @@
+$ python3 applied-labs/r34-t031/example.py
+{"id": "S1-complete", "expected": "pass", "actual": "pass", "agree": true}
+{"id": "S2-missing-asset", "expected": "fail", "actual": "fail", "agree": true}
+{"id": "S3-unrelated-control", "expected": "review", "actual": "review", "agree": true}
+exit=0
