@@ -1,0 +1,3 @@
+complete_scenario: asset=admin console, threat=excessive privileges, control=least privilege
+missing_asset: asset="" (empty), threat=session hijacking, control=short-lived sessions
+unrelated_control: asset=customer portal, threat=credential stuffing, control=least privilege

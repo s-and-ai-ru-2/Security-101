@@ -1,0 +1,18 @@
+Inputs and the lesson concept each one represents:
+  asset: what is being protected (scenario evidence must name it)
+  threat: what could go wrong for that asset
+  control: the measure that reduces the threat (control rationale)
+  residual_risk: the risk that remains after the control is applied
+
+Outputs and what each one means:
+  PASS: structure is complete and consistent; a human still judges the explanation
+  FAIL: required evidence is missing, so the scenario cannot be assessed
+  REVIEW: structure is complete but the control is not recognised for the threat; a human decides
+
+Scenario results:
+complete_scenario -> PASS: all fields present and control matches the threat
+  meaning: structure is complete and consistent; a human still judges the explanation
+missing_asset -> FAIL: missing or empty field(s): asset
+  meaning: required evidence is missing, so the scenario cannot be assessed
+unrelated_control -> REVIEW: control not recognised as related to the named threat; human review needed
+  meaning: structure is complete but the control is not recognised for the threat; a human decides

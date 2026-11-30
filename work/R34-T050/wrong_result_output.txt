@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_deliberately_wrong (test_wrong.TestWrong)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/antaksh09/Security-101/applied-labs/r34-t050/test_wrong.py", line 8, in test_deliberately_wrong
+    self.assertEqual(status, PASS)  # wrong on purpose: it should be REVIEW
+AssertionError: 'REVIEW' != 'PASS'
+- REVIEW
++ PASS
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
