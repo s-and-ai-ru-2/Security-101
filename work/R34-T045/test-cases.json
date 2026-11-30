@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "name": "complete server scenario",
+      "expected": "PASS",
+      "actual": "PASS"
+    },
+    {
+      "name": "scenario missing asset",
+      "expected": "FAIL",
+      "actual": "FAIL"
+    },
+    {
+      "name": "unrelated control",
+      "expected": "REVIEW",
+      "actual": "REVIEW"
+    }
+  ],
+  "automated_tests": 6,
+  "adapter": "deterministic local callable mock"
+}

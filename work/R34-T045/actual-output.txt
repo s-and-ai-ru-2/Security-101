@@ -1,0 +1,5 @@
+Unpatched application server: PASS
+Exposed cloud storage: FAIL
+  Error: Missing or empty field: asset
+Vulnerable container package: REVIEW
+  Review: Control may not address the named threat.
