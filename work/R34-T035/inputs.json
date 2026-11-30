@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "client": [
+        "resources",
+        "tools"
+      ],
+      "server": [
+        "prompts",
+        "tools"
+      ],
+      "calls": [
+        "tools",
+        "resources",
+        "prompts"
+      ]
+    },
+    {
+      "client": [
+        "tools"
+      ],
+      "server": [
+        "tools"
+      ],
+      "calls": [
+        "tools",
+        "tools"
+      ]
+    },
+    {
+      "client": [
+        "resources"
+      ],
+      "server": [
+        "prompts"
+      ],
+      "calls": [
+        "resources",
+        "prompts"
+      ]
+    },
+    {
+      "client": [],
+      "server": [
+        "tools"
+      ],
+      "calls": [
+        "tools"
+      ]
+    }
+  ]
+}

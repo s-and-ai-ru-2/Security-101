@@ -1,0 +1,34 @@
+R34_DELIBERATE_WRONG=1
+test_resources_rejected_before_dispatch (test_example.ContractTests.test_resources_rejected_before_dispatch) ... ok
+test_spec_example_negotiates_tools (test_example.ContractTests.test_spec_example_negotiates_tools) ... 
+  test_spec_example_negotiates_tools (test_example.ContractTests.test_spec_example_negotiates_tools) (cls='BaselineSession') ... FAIL
+  test_spec_example_negotiates_tools (test_example.ContractTests.test_spec_example_negotiates_tools) (cls='RefactoredSession') ... FAIL
+test_before_and_after_are_equivalent_on_fixture (test_example.EquivalenceTests.test_before_and_after_are_equivalent_on_fixture) ... ok
+test_equivalence_check_would_catch_a_regression (test_example.EquivalenceTests.test_equivalence_check_would_catch_a_regression) ... ok
+test_gate_is_usable_on_its_own (test_example.EquivalenceTests.test_gate_is_usable_on_its_own) ... ok
+
+======================================================================
+FAIL: test_spec_example_negotiates_tools (test_example.ContractTests.test_spec_example_negotiates_tools) (cls='BaselineSession')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/security-101/applied-labs/r34-t035/test_example.py", line 21, in test_spec_example_negotiates_tools
+    self.assertEqual(set(cls({"tools", "resources"}, {"tools", "prompts"}).negotiated), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'prompts'
+
+======================================================================
+FAIL: test_spec_example_negotiates_tools (test_example.ContractTests.test_spec_example_negotiates_tools) (cls='RefactoredSession')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/security-101/applied-labs/r34-t035/test_example.py", line 21, in test_spec_example_negotiates_tools
+    self.assertEqual(set(cls({"tools", "resources"}, {"tools", "prompts"}).negotiated), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'prompts'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=2)
+exit=1

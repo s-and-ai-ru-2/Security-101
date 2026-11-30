@@ -1,0 +1,6 @@
+$ python3 applied-labs/r34-t035/example.py
+{"client": ["resources", "tools"], "server": ["prompts", "tools"], "result": {"negotiated": ["tools"], "outcomes": ["dispatched", "rejected", "rejected"], "dispatched": ["tools"], "audit": [["allow", "tools"], ["deny", "resources"], ["deny", "prompts"]]}, "equivalent": true}
+{"client": ["tools"], "server": ["tools"], "result": {"negotiated": ["tools"], "outcomes": ["dispatched", "dispatched"], "dispatched": ["tools", "tools"], "audit": [["allow", "tools"], ["allow", "tools"]]}, "equivalent": true}
+{"client": ["resources"], "server": ["prompts"], "result": {"negotiated": [], "outcomes": ["rejected", "rejected"], "dispatched": [], "audit": [["deny", "resources"], ["deny", "prompts"]]}, "equivalent": true}
+{"client": [], "server": ["tools"], "result": {"negotiated": [], "outcomes": ["rejected"], "dispatched": [], "audit": [["deny", "tools"]]}, "equivalent": true}
+exit=0

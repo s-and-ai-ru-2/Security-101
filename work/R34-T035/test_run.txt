@@ -1,0 +1,12 @@
+-m unittest discover -s ./applied-labs/r34-t035 -p test_*.py -v
+test_resources_rejected_before_dispatch (test_example.ContractTests.test_resources_rejected_before_dispatch) ... ok
+test_spec_example_negotiates_tools (test_example.ContractTests.test_spec_example_negotiates_tools) ... ok
+test_before_and_after_are_equivalent_on_fixture (test_example.EquivalenceTests.test_before_and_after_are_equivalent_on_fixture) ... ok
+test_equivalence_check_would_catch_a_regression (test_example.EquivalenceTests.test_equivalence_check_would_catch_a_regression) ... ok
+test_gate_is_usable_on_its_own (test_example.EquivalenceTests.test_gate_is_usable_on_its_own) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+exit=0
