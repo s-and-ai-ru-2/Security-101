@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_deliberately_wrong (test_wrong.TestWrong)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/antaksh09/Security-101/applied-labs/r34-t046/test_wrong.py", line 8, in test_deliberately_wrong
+    self.assertEqual(result, frozenset({"tools", "resources"}))  # wrong on purpose
+AssertionError: Items in the second set but not the first:
+'resources'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

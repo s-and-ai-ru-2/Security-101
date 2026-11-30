@@ -1,0 +1,3 @@
+client = {tools, resources}
+server = {tools, prompts}
+requests = tools, resources

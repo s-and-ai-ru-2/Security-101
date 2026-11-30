@@ -1,0 +1,3 @@
+Negotiated: ['tools']
+tools -> tools handler ran
+resources -> rejected: 'resources' was not negotiated
