@@ -1,0 +1,17 @@
+Standard configuration, labels per scenario:
+S1: ['confidentiality']
+S2: ['integrity']
+S3: ['availability']
+S4: ['availability', 'confidentiality']
+S5: ['confidentiality', 'integrity']
+S6: ['availability', 'integrity']
+S7: []
+S8: []
+
+Comparison of three keyword configurations (micro-averaged over all scenario-label pairs):
+minimal  precision=1.00 recall=0.33 f1=0.50 exact=5/8 (tp=3 fp=0 fn=6)
+standard precision=1.00 recall=1.00 f1=1.00 exact=8/8 (tp=9 fp=0 fn=0)
+broad    precision=0.82 recall=1.00 f1=0.90 exact=6/8 (tp=9 fp=2 fn=0)
+
+Observed trade-off: recall 0.33 -> 1.00 (minimal to standard); precision 1.00 -> 0.82 (standard to broad).
+Note: tiny made-up fixture; this says nothing about real-world accuracy.

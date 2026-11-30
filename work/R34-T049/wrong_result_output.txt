@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_deliberately_wrong (test_wrong.TestWrong)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/antaksh09/Security-101/applied-labs/r34-t049/test_wrong.py", line 8, in test_deliberately_wrong
+    self.assertEqual(r["recall"], 1.0)  # wrong on purpose: it is 0.33
+AssertionError: 0.3333333333333333 != 1.0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

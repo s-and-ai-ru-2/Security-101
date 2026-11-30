@@ -1,0 +1,9 @@
+Configurations: minimal, standard, broad (keyword lists of growing size)
+S1: An attacker reads customer records without permission -> confidentiality
+S2: A script silently changes invoice amounts in the database -> integrity
+S3: A flood of requests makes the website unavailable -> availability
+S4: Ransomware locks all files and the attackers also copy the data -> confidentiality, availability
+S5: An intruder steals the customer list and modifies some entries -> confidentiality, integrity
+S6: A power cut takes the payment system offline and corrupts half-written records -> availability, integrity
+S7: Staff attend a routine safety training session -> no labels
+S8: An employee reads the public company brochure -> no labels
