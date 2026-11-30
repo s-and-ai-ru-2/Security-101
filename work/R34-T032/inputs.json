@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "name": "spec example",
+      "client": [
+        "resources",
+        "tools"
+      ],
+      "server": [
+        "prompts",
+        "tools"
+      ],
+      "expect": [
+        "tools"
+      ]
+    },
+    {
+      "name": "smallest valid (single shared capability)",
+      "client": [
+        "tools"
+      ],
+      "server": [
+        "tools"
+      ],
+      "expect": [
+        "tools"
+      ]
+    },
+    {
+      "name": "boundary: identical sets",
+      "client": [
+        "prompts",
+        "resources",
+        "tools"
+      ],
+      "server": [
+        "prompts",
+        "resources",
+        "tools"
+      ],
+      "expect": [
+        "prompts",
+        "resources",
+        "tools"
+      ]
+    },
+    {
+      "name": "boundary: empty intersection",
+      "client": [
+        "resources"
+      ],
+      "server": [
+        "prompts"
+      ],
+      "expect": []
+    },
+    {
+      "name": "boundary: one side empty",
+      "client": [],
+      "server": [
+        "tools"
+      ],
+      "expect": []
+    },
+    {
+      "name": "invalid: unknown capability",
+      "client": [
+        "admin",
+        "tools"
+      ],
+      "server": [
+        "tools"
+      ],
+      "expect": "ValueError"
+    },
+    {
+      "name": "invalid: list instead of set",
+      "client": [
+        "tools"
+      ],
+      "server": [
+        "tools"
+      ],
+      "expect": "TypeError"
+    }
+  ],
+  "known_capabilities": [
+    "prompts",
+    "resources",
+    "tools"
+  ]
+}

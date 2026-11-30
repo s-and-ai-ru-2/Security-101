@@ -1,0 +1,14 @@
+-m unittest discover -s ./applied-labs/r34-t032 -p test_*.py -v
+test_empty_intersection_rejects_every_call (test_example.NegotiationTests.test_empty_intersection_rejects_every_call) ... ok
+test_every_fixture_case (test_example.NegotiationTests.test_every_fixture_case) ... ok
+test_name_match_is_exact (test_example.NegotiationTests.test_name_match_is_exact) ... ok
+test_negotiated_call_is_dispatched (test_example.NegotiationTests.test_negotiated_call_is_dispatched) ... ok
+test_negotiation_is_symmetric (test_example.NegotiationTests.test_negotiation_is_symmetric) ... ok
+test_resources_rejected_before_dispatch (test_example.NegotiationTests.test_resources_rejected_before_dispatch) ... ok
+test_spec_example_negotiates_tools (test_example.NegotiationTests.test_spec_example_negotiates_tools) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+exit=0

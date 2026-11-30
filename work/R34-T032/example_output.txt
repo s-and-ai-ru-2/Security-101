@@ -1,0 +1,11 @@
+$ python3 applied-labs/r34-t032/example.py
+{"case": "spec example", "result": ["tools"]}
+{"case": "smallest valid (single shared capability)", "result": ["tools"]}
+{"case": "boundary: identical sets", "result": ["prompts", "resources", "tools"]}
+{"case": "boundary: empty intersection", "result": []}
+{"case": "boundary: one side empty", "result": []}
+{"case": "invalid: unknown capability", "result": "ValueError"}
+{"case": "invalid: list instead of set", "result": "TypeError"}
+{"capability": "tools", "payload": null, "status": "dispatched"}
+{"rejected": "resources", "reason": "'resources' was not negotiated; allowed: ['tools']", "dispatched": ["tools"]}
+exit=0
