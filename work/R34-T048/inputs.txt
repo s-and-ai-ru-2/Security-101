@@ -1,0 +1,3 @@
+Q1 scenario: asset=payment API, threat=Credential Stuffing, control=Rate Limiting (predict an output)
+Q2 scenario: asset="   " (only spaces), threat=SQL injection, control=parameterized queries (diagnose a failure)
+Q3 scenario: asset=login page, threat=credential stuffing, control=output encoding (choose a boundary policy)

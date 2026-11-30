@@ -1,0 +1,6 @@
+Q1 (predict an output): expected 'PASS', actual 'PASS' -> MATCH
+    Rationale: All four fields are filled in and 'rate limiting' is listed as a control for 'credential stuffing'.
+Q2 (diagnose a failure): expected 'FAIL: missing or empty field(s): asset', actual 'FAIL: missing or empty field(s): asset' -> MATCH
+    Rationale: The asset field is only spaces, so it counts as empty and is reported as missing.
+Q3 (choose a boundary policy): expected 'REVIEW', actual 'REVIEW' -> MATCH
+    Rationale: The lookup table is tiny, so an unlisted control is not proof of a mistake; a human should decide.
