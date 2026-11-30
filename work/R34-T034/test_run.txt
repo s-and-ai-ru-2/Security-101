@@ -1,0 +1,14 @@
+-m unittest discover -s ./applied-labs/r34-t034 -p test_*.py -v
+test_complete_scenario_passes (test_example.RubricTraceTests.test_complete_scenario_passes) ... ok
+test_invariant_detects_tampered_final_status (test_example.RubricTraceTests.test_invariant_detects_tampered_final_status) ... ok
+test_invariant_detects_tampered_intermediate_state (test_example.RubricTraceTests.test_invariant_detects_tampered_intermediate_state) ... ok
+test_invariant_holds_for_every_fixture_scenario (test_example.RubricTraceTests.test_invariant_holds_for_every_fixture_scenario) ... ok
+test_scenario_without_asset_fails (test_example.RubricTraceTests.test_scenario_without_asset_fails) ... ok
+test_trace_has_one_snapshot_per_step (test_example.RubricTraceTests.test_trace_has_one_snapshot_per_step) ... ok
+test_unrelated_control_flagged_for_review (test_example.RubricTraceTests.test_unrelated_control_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+exit=0

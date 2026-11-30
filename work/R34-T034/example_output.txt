@@ -1,0 +1,5 @@
+$ python3 applied-labs/r34-t034/example.py
+{"id": "S1-complete", "status": "pass", "invariant": true, "trace": [{"step": "fields", "missing": []}, {"step": "relation", "missing": [], "related": true}, {"step": "verdict", "missing": [], "related": true, "status": "pass"}]}
+{"id": "S2-missing-asset", "status": "fail", "invariant": true, "trace": [{"step": "fields", "missing": ["asset"]}, {"step": "relation", "missing": ["asset"], "related": null}, {"step": "verdict", "missing": ["asset"], "related": null, "status": "fail"}]}
+{"id": "S3-unrelated-control", "status": "review", "invariant": true, "trace": [{"step": "fields", "missing": []}, {"step": "relation", "missing": [], "related": false}, {"step": "verdict", "missing": [], "related": false, "status": "review"}]}
+exit=0

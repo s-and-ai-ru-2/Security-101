@@ -1,0 +1,42 @@
+{
+  "scenarios": [
+    {
+      "id": "S1-complete",
+      "asset": "online shop login form",
+      "threat": "sql injection",
+      "control": "parameterized queries",
+      "residual_risk": "stored procedures built with string concatenation may remain"
+    },
+    {
+      "id": "S2-missing-asset",
+      "asset": "",
+      "threat": "cross-site scripting",
+      "control": "output encoding",
+      "residual_risk": "third-party widgets are not covered"
+    },
+    {
+      "id": "S3-unrelated-control",
+      "asset": "build pipeline",
+      "threat": "vulnerable dependency",
+      "control": "content security policy",
+      "residual_risk": "a malicious package could still be installed"
+    }
+  ],
+  "threat_controls": {
+    "sql injection": [
+      "input validation",
+      "parameterized queries",
+      "web application firewall"
+    ],
+    "cross-site scripting": [
+      "content security policy",
+      "input validation",
+      "output encoding"
+    ],
+    "vulnerable dependency": [
+      "dependency pinning",
+      "patch management",
+      "software composition analysis"
+    ]
+  }
+}

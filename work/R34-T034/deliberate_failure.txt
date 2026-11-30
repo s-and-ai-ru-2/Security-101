@@ -1,0 +1,26 @@
+R34_DELIBERATE_WRONG=1
+test_complete_scenario_passes (test_example.RubricTraceTests.test_complete_scenario_passes) ... FAIL
+test_invariant_detects_tampered_final_status (test_example.RubricTraceTests.test_invariant_detects_tampered_final_status) ... ok
+test_invariant_detects_tampered_intermediate_state (test_example.RubricTraceTests.test_invariant_detects_tampered_intermediate_state) ... ok
+test_invariant_holds_for_every_fixture_scenario (test_example.RubricTraceTests.test_invariant_holds_for_every_fixture_scenario) ... ok
+test_scenario_without_asset_fails (test_example.RubricTraceTests.test_scenario_without_asset_fails) ... ok
+test_trace_has_one_snapshot_per_step (test_example.RubricTraceTests.test_trace_has_one_snapshot_per_step) ... ok
+test_unrelated_control_flagged_for_review (test_example.RubricTraceTests.test_unrelated_control_flagged_for_review) ... ok
+
+======================================================================
+FAIL: test_complete_scenario_passes (test_example.RubricTraceTests.test_complete_scenario_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/security-101/applied-labs/r34-t034/test_example.py", line 17, in test_complete_scenario_passes
+    self.assertEqual(ex.check_with_trace(ex.SCENARIOS[0])[0], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pass' != 'review'
+- pass
++ review
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=1)
+exit=1
