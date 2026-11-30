@@ -1,0 +1,15 @@
+-m unittest discover -s ./applied-labs/r34-t033 -p test_*.py -v
+test_adapter_is_deterministic (test_example.RubricWithLocalAdapterTests.test_adapter_is_deterministic) ... ok
+test_adapter_returns_copy_not_internal_state (test_example.RubricWithLocalAdapterTests.test_adapter_returns_copy_not_internal_state) ... ok
+test_any_callable_can_replace_the_adapter (test_example.RubricWithLocalAdapterTests.test_any_callable_can_replace_the_adapter) ... ok
+test_complete_scenario_passes (test_example.RubricWithLocalAdapterTests.test_complete_scenario_passes) ... ok
+test_missing_field_fails_before_calling_dependency (test_example.RubricWithLocalAdapterTests.test_missing_field_fails_before_calling_dependency) ... ok
+test_scenario_without_asset_fails (test_example.RubricWithLocalAdapterTests.test_scenario_without_asset_fails) ... ok
+test_unknown_threat_goes_to_review (test_example.RubricWithLocalAdapterTests.test_unknown_threat_goes_to_review) ... ok
+test_unrelated_control_flagged_for_review (test_example.RubricWithLocalAdapterTests.test_unrelated_control_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+exit=0

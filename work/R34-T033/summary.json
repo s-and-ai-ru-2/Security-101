@@ -1,0 +1,7 @@
+{
+  "task": "R34-T033",
+  "example_exit": 0,
+  "tests_exit": 0,
+  "deliberate_wrong_exit": 1,
+  "tests_ran": "Ran 8 tests in 0.001s"
+}

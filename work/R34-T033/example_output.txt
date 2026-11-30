@@ -1,0 +1,5 @@
+$ python3 applied-labs/r34-t033/example.py
+{"id": "S1-complete", "status": "pass", "reasons": []}
+{"id": "S2-missing-asset", "status": "fail", "reasons": ["missing asset"]}
+{"id": "S3-unrelated-control", "status": "review", "reasons": ["control 'password policy' is not related to threat 'lost laptop'"]}
+exit=0

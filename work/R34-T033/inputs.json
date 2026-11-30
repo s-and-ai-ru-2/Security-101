@@ -1,0 +1,39 @@
+{
+  "scenarios": [
+    {
+      "id": "S1-complete",
+      "asset": "staff VPN accounts",
+      "threat": "weak passwords",
+      "control": "multi-factor authentication",
+      "residual_risk": "MFA fatigue attacks are still possible"
+    },
+    {
+      "id": "S2-missing-asset",
+      "asset": "   ",
+      "threat": "unpatched software",
+      "control": "patch management baseline",
+      "residual_risk": "zero-day flaws before a patch exists"
+    },
+    {
+      "id": "S3-unrelated-control",
+      "asset": "sales team laptops",
+      "threat": "lost laptop",
+      "control": "password policy",
+      "residual_risk": "data on the disk can still be read"
+    }
+  ],
+  "standards_register": {
+    "weak passwords": [
+      "multi-factor authentication",
+      "password policy"
+    ],
+    "unpatched software": [
+      "patch management baseline",
+      "vulnerability scanning"
+    ],
+    "lost laptop": [
+      "full disk encryption",
+      "remote wipe procedure"
+    ]
+  }
+}

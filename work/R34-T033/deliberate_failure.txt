@@ -1,0 +1,27 @@
+R34_DELIBERATE_WRONG=1
+test_adapter_is_deterministic (test_example.RubricWithLocalAdapterTests.test_adapter_is_deterministic) ... ok
+test_adapter_returns_copy_not_internal_state (test_example.RubricWithLocalAdapterTests.test_adapter_returns_copy_not_internal_state) ... ok
+test_any_callable_can_replace_the_adapter (test_example.RubricWithLocalAdapterTests.test_any_callable_can_replace_the_adapter) ... ok
+test_complete_scenario_passes (test_example.RubricWithLocalAdapterTests.test_complete_scenario_passes) ... FAIL
+test_missing_field_fails_before_calling_dependency (test_example.RubricWithLocalAdapterTests.test_missing_field_fails_before_calling_dependency) ... ok
+test_scenario_without_asset_fails (test_example.RubricWithLocalAdapterTests.test_scenario_without_asset_fails) ... ok
+test_unknown_threat_goes_to_review (test_example.RubricWithLocalAdapterTests.test_unknown_threat_goes_to_review) ... ok
+test_unrelated_control_flagged_for_review (test_example.RubricWithLocalAdapterTests.test_unrelated_control_flagged_for_review) ... ok
+
+======================================================================
+FAIL: test_complete_scenario_passes (test_example.RubricWithLocalAdapterTests.test_complete_scenario_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/security-101/applied-labs/r34-t033/test_example.py", line 20, in test_complete_scenario_passes
+    self.assertEqual(ex.check_scenario(ex.SCENARIOS[0], self.catalog)["status"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=1)
+exit=1
