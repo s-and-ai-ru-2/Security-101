@@ -1,0 +1,197 @@
+{
+  "task": "R34-T037",
+  "tool_versions": {
+    "python3": "3.9.6 (default, Aug 25 2026, 21:26:21)  [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "worked_example_matches_lesson_and_recovers",
+      "category": "normal_and_recovery",
+      "command": "python3 ./applied-labs/r34-t037/example.py",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "summary": {
+          "total": 3,
+          "pass": 1,
+          "fail": 1,
+          "review": 1,
+          "recovered_after_failure": true
+        },
+        "results": [
+          {
+            "scenario_id": "scn-01-missing-asset",
+            "status": "fail",
+            "errors": [
+              "Missing or empty required 'asset' field: risk evaluation cannot bind threats, controls, or residual risk without an identified asset."
+            ],
+            "review_reasons": [],
+            "human_review_required": true,
+            "simulation": true
+          },
+          {
+            "scenario_id": "scn-02-valid-recovery",
+            "asset": "Customer Financial Database",
+            "threat": "credential_stuffing",
+            "control": "mfa_authentication",
+            "residual_risk": "low - stolen passwords alone fail without second factor; token phishing remains for human review",
+            "status": "pass",
+            "errors": [],
+            "review_reasons": [],
+            "human_review_required": true,
+            "human_review_note": "Automated rubric only checks structural fields and threat-control alignment; human reviewer must judge the residual-risk explanation.",
+            "simulation": true,
+            "recovered_from_prior_error": true
+          },
+          {
+            "scenario_id": "scn-03-unrelated-control",
+            "asset": "Student Enrollment Web Portal",
+            "threat": "sql_injection",
+            "control": "surveillance_cameras",
+            "residual_risk": "high - physical video cameras do not sanitize database queries",
+            "status": "review",
+            "errors": [],
+            "review_reasons": [
+              "Control 'surveillance_cameras' is unrelated to threat 'sql_injection' under the local rubric (expected one of: input_validation, parameterized_queries, web_application_firewall); flagged for human review."
+            ],
+            "human_review_required": true,
+            "human_review_note": "Automated rubric only checks structural fields and threat-control alignment; human reviewer must judge the residual-risk explanation.",
+            "simulation": true
+          }
+        ]
+      },
+      "actual": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "summary": {
+          "total": 3,
+          "pass": 1,
+          "fail": 1,
+          "review": 1,
+          "recovered_after_failure": true
+        },
+        "results": [
+          {
+            "scenario_id": "scn-01-missing-asset",
+            "status": "fail",
+            "errors": [
+              "Missing or empty required 'asset' field: risk evaluation cannot bind threats, controls, or residual risk without an identified asset."
+            ],
+            "review_reasons": [],
+            "human_review_required": true,
+            "simulation": true
+          },
+          {
+            "scenario_id": "scn-02-valid-recovery",
+            "asset": "Customer Financial Database",
+            "threat": "credential_stuffing",
+            "control": "mfa_authentication",
+            "residual_risk": "low - stolen passwords alone fail without second factor; token phishing remains for human review",
+            "status": "pass",
+            "errors": [],
+            "review_reasons": [],
+            "human_review_required": true,
+            "human_review_note": "Automated rubric only checks structural fields and threat-control alignment; human reviewer must judge the residual-risk explanation.",
+            "simulation": true,
+            "recovered_from_prior_error": true
+          },
+          {
+            "scenario_id": "scn-03-unrelated-control",
+            "asset": "Student Enrollment Web Portal",
+            "threat": "sql_injection",
+            "control": "surveillance_cameras",
+            "residual_risk": "high - physical video cameras do not sanitize database queries",
+            "status": "review",
+            "errors": [],
+            "review_reasons": [
+              "Control 'surveillance_cameras' is unrelated to threat 'sql_injection' under the local rubric (expected one of: input_validation, parameterized_queries, web_application_firewall); flagged for human review."
+            ],
+            "human_review_required": true,
+            "human_review_note": "Automated rubric only checks structural fields and threat-control alignment; human reviewer must judge the residual-risk explanation.",
+            "simulation": true
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_empty_scenarios_cli",
+      "category": "boundary",
+      "command": "python3 ./applied-labs/r34-t037/example.py --fixture <empty.json>",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "simulation": true,
+        "fixture": "empty.json",
+        "summary": {
+          "total": 0,
+          "pass": 0,
+          "fail": 0,
+          "review": 0,
+          "recovered_after_failure": false
+        },
+        "results": []
+      },
+      "actual": {
+        "simulation": true,
+        "fixture": "empty.json",
+        "summary": {
+          "total": 0,
+          "pass": 0,
+          "fail": 0,
+          "review": 0,
+          "recovered_after_failure": false
+        },
+        "results": []
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_strict_mode_exits_nonzero",
+      "category": "failure",
+      "command": "python3 ./applied-labs/r34-t037/example.py --strict",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Non-zero exit code when any scenario fails",
+      "actual": "returncode=1",
+      "passed": true
+    },
+    {
+      "name": "failure_missing_fixture_exits_nonzero",
+      "category": "failure",
+      "command": "python3 ./applied-labs/r34-t037/example.py --fixture ./applied-labs/r34-t037/does-not-exist.json",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Fixture file not found error and non-zero exit",
+      "actual": "Error: Fixture file not found: applied-labs/r34-t037/does-not-exist.json",
+      "passed": true
+    },
+    {
+      "name": "unittest_discover_nonzero_count_passes",
+      "category": "regression",
+      "command": "python3 -m unittest discover -s ./applied-labs/r34-t037 -p \"test_*.py\" -v",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": "Nonzero test count (> 0) and OK",
+      "actual": {
+        "test_count": 7,
+        "output": "test_boundary_empty_list_and_unknown_threat_flagged_for_review (test_example.TestRiskManagementRubric) ... ok\ntest_complete_scenario_passes_and_requires_human_review_for_explanation (test_example.TestRiskManagementRubric) ... ok\ntest_error_isolation_and_recovery_on_next_valid_input (test_example.TestRiskManagementRubric) ... ok\ntest_failure_cli_strict_mode_missing_and_malformed_fixture (test_example.TestRiskManagementRubric) ... ok\ntest_missing_or_whitespace_asset_fails_with_clear_error (test_example.TestRiskManagementRubric) ... ok\ntest_unrelated_control_is_flagged_for_review (test_example.TestRiskManagementRubric) ... ok\ntest_worked_lesson_example_regression_cli (test_example.TestRiskManagementRubric)\nExecute the exact worked lesson invocation in a fresh process and verify output. ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.084s\n\nOK"
+      },
+      "passed": true
+    },
+    {
+      "name": "deliberate_wrong_result_fails_unittest",
+      "category": "failure_detection",
+      "command": "python3 -m unittest discover -s <mutated_temp_copy> -p 'test_*.py'",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Non-zero exit and FAILED output when unrelated control is not flagged",
+      "actual": "F....FF\n======================================================================\nFAIL: test_boundary_empty_list_and_unknown_threat_flagged_for_review (test_example.TestRiskManagementRubric)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp85225pn5/r34-t037/test_example.py\", line 159, in test_boundary_empty_list_and_unknown_threat_flagged_for_review\n    self.assertEqual(unknown_threat[\"status\"], \"review\")\nAssertionError: 'pass' != 'review'\n- pass\n+ review\n\n\n======================================================================\nFAIL: test_unrelated_control_is_flagged_for_review (test_example.TestRiskManagementRubric)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp85225pn5/r34-t037/test_example.py\", line 114, in test_unrelated_control_is_flagged_for_review\n    self.assertEqual(outcome[\"status\"], \"review\")\nAssertionError: 'pass' != 'review'\n- pass\n+ review\n\n\n======================================================================\nFAIL: test_worked_lesson_example_regression_cli (test_example.TestRiskManagementRubric)\nExecute the exact worked lesson invocation in a fresh process and verify output.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp85225pn5/r34-t037/test_example.py\", line 172, in test_worked_lesson_example_regression_cli\n    self.assertEqual(actual, EXPECTED_WORKED_OUTPUT)\nAssertionError: {'sim[71 chars]ss': 2, 'fail': 1, 'review': 0, 'recovered_aft[1609 chars]ue}]} != {'sim[71 chars]ss': 1, 'fail': 1, 'review': 1, 'recovered_aft[1575 chars]ue}]}\nDiff is 3134 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 7 tests in 0.084s\n\nFAILED (failures=3)",
+      "passed": true
+    }
+  ]
+}
