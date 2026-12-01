@@ -1,0 +1,167 @@
+{
+  "task": "R34-T040",
+  "tool_versions": {
+    "python3": "3.9.6 (default, Aug 25 2026, 21:26:21)  [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "worked_example_matches_lesson",
+      "category": "normal",
+      "command": "python3 ./applied-labs/r34-t040/example.py",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "executor_calls": [
+          "act-01-read-valid"
+        ],
+        "results": [
+          {
+            "action_id": "act-01-read-valid",
+            "tool": "read",
+            "allowed": true,
+            "refusal_trace": null,
+            "lesson_concept": "Accountability & Safe Execution",
+            "reached_executor": true,
+            "stub_output": "[STUB] executed read(path=docs/responsible_ai_summary.md)"
+          },
+          {
+            "action_id": "act-02-delete-unknown",
+            "tool": "delete",
+            "allowed": false,
+            "refusal_trace": {
+              "stage": "tool_allowlist",
+              "reason": "Tool 'delete' is not in ALLOWED_TOOLS (read)."
+            },
+            "lesson_concept": "Robustness & Human Oversight",
+            "reached_executor": false,
+            "stub_output": null
+          },
+          {
+            "action_id": "act-03-read-missing-arg",
+            "tool": "read",
+            "allowed": false,
+            "refusal_trace": {
+              "stage": "required_args",
+              "reason": "Missing or empty required argument 'path' for tool 'read'."
+            },
+            "lesson_concept": "Transparency & Contestability",
+            "reached_executor": false,
+            "stub_output": null
+          }
+        ]
+      },
+      "actual": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "executor_calls": [
+          "act-01-read-valid"
+        ],
+        "results": [
+          {
+            "action_id": "act-01-read-valid",
+            "tool": "read",
+            "allowed": true,
+            "refusal_trace": null,
+            "lesson_concept": "Accountability & Safe Execution",
+            "reached_executor": true,
+            "stub_output": "[STUB] executed read(path=docs/responsible_ai_summary.md)"
+          },
+          {
+            "action_id": "act-02-delete-unknown",
+            "tool": "delete",
+            "allowed": false,
+            "refusal_trace": {
+              "stage": "tool_allowlist",
+              "reason": "Tool 'delete' is not in ALLOWED_TOOLS (read)."
+            },
+            "lesson_concept": "Robustness & Human Oversight",
+            "reached_executor": false,
+            "stub_output": null
+          },
+          {
+            "action_id": "act-03-read-missing-arg",
+            "tool": "read",
+            "allowed": false,
+            "refusal_trace": {
+              "stage": "required_args",
+              "reason": "Missing or empty required argument 'path' for tool 'read'."
+            },
+            "lesson_concept": "Transparency & Contestability",
+            "reached_executor": false,
+            "stub_output": null
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_path_traversal_refused",
+      "category": "boundary",
+      "command": "python3 ./applied-labs/r34-t040/example.py --fixture <traversal.json>",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "executor_calls": [],
+        "allowed": false,
+        "reached_executor": false
+      },
+      "actual": {
+        "simulation": true,
+        "fixture": "traversal.json",
+        "executor_calls": [],
+        "results": [
+          {
+            "action_id": "trav-1",
+            "tool": "read",
+            "allowed": false,
+            "refusal_trace": {
+              "stage": "argument_bounds",
+              "reason": "Path '../private.key' must be relative without '..' segments."
+            },
+            "lesson_concept": "Privacy & Data Protection",
+            "reached_executor": false,
+            "stub_output": null
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_missing_fixture_exits_nonzero",
+      "category": "failure",
+      "command": "python3 ./applied-labs/r34-t040/example.py --fixture ./applied-labs/r34-t040/does-not-exist.json",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Fixture file not found error and non-zero exit",
+      "actual": "Error: Fixture file not found: applied-labs/r34-t040/does-not-exist.json",
+      "passed": true
+    },
+    {
+      "name": "unittest_discover_nonzero_count_passes",
+      "category": "regression",
+      "command": "python3 -m unittest discover -s ./applied-labs/r34-t040 -p \"test_*.py\" -v",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": "Nonzero test count (> 0) and OK",
+      "actual": {
+        "test_count": 5,
+        "output": "test_allowed_read_passes_and_reaches_stub_executor (test_example.TestResponsibleAIToolGate) ... ok\ntest_boundary_empty_list_and_traversal_path_blocked (test_example.TestResponsibleAIToolGate) ... ok\ntest_failure_invalid_action_and_cli_errors (test_example.TestResponsibleAIToolGate) ... ok\ntest_unknown_delete_and_missing_arg_never_reach_stub_executor (test_example.TestResponsibleAIToolGate) ... ok\ntest_worked_lesson_example_regression_cli (test_example.TestResponsibleAIToolGate)\nRun exact worked lesson invocation in a fresh process and verify output. ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.068s\n\nOK"
+      },
+      "passed": true
+    },
+    {
+      "name": "deliberate_wrong_result_fails_unittest",
+      "category": "failure_detection",
+      "command": "python3 -m unittest discover -s <mutated_temp_copy> -p 'test_*.py'",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Non-zero exit and FAILED/ERROR output when rejected actions reach stub executor",
+      "actual": ".F.EF\n======================================================================\nERROR: test_unknown_delete_and_missing_arg_never_reach_stub_executor (test_example.TestResponsibleAIToolGate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/test_example.py\", line 80, in test_unknown_delete_and_missing_arg_never_reach_stub_executor\n    outcome = example.evaluate_actions(\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/example.py\", line 143, in evaluate_actions\n    stub_output = executor.run(verdict[\"action_id\"], verdict[\"tool\"], action[\"args\"])\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/example.py\", line 38, in run\n    return f\"[STUB] executed {tool}(path={args['path']})\"\nKeyError: 'path'\n\n======================================================================\nFAIL: test_boundary_empty_list_and_traversal_path_blocked (test_example.TestResponsibleAIToolGate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/test_example.py\", line 103, in test_boundary_empty_list_and_traversal_path_blocked\n    self.assertEqual(traversal[\"executor_calls\"], [])\nAssertionError: Lists differ: ['trav-1'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'trav-1'\n\n- ['trav-1']\n+ []\n\n======================================================================\nFAIL: test_worked_lesson_example_regression_cli (test_example.TestResponsibleAIToolGate)\nRun exact worked lesson invocation in a fresh process and verify output.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/test_example.py\", line 116, in test_worked_lesson_example_regression_cli\n    self.assertEqual(proc.returncode, 0, msg=f\"stderr: {proc.stderr}\")\nAssertionError: 1 != 0 : stderr: Traceback (most recent call last):\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/example.py\", line 212, in <module>\n    sys.exit(main())\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/example.py\", line 202, in main\n    output = load_and_evaluate(args.fixture)\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/example.py\", line 178, in load_and_evaluate\n    evaluated = evaluate_actions(payload[\"actions\"])\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/example.py\", line 143, in evaluate_actions\n    stub_output = executor.run(verdict[\"action_id\"], verdict[\"tool\"], action[\"args\"])\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpaibo67si/r34-t040/example.py\", line 38, in run\n    return f\"[STUB] executed {tool}(path={args['path']})\"\nKeyError: 'path'\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.066s\n\nFAILED (failures=2, errors=1)",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "worked_fixture": {
+    "simulation": true,
+    "description": "Minimal local fixture for Responsible AI pre-execution tool gating: one valid read, one unknown delete tool, and one missing required argument.",
+    "actions": [
+      {
+        "action_id": "act-01-read-valid",
+        "tool": "read",
+        "args": {
+          "path": "docs/responsible_ai_summary.md"
+        }
+      },
+      {
+        "action_id": "act-02-delete-unknown",
+        "tool": "delete",
+        "args": {
+          "path": "docs/responsible_ai_summary.md"
+        }
+      },
+      {
+        "action_id": "act-03-read-missing-arg",
+        "tool": "read",
+        "args": {}
+      }
+    ]
+  },
+  "boundary_traversal_fixture": {
+    "simulation": true,
+    "actions": [
+      {
+        "action_id": "trav-1",
+        "tool": "read",
+        "args": {
+          "path": "../private.key"
+        }
+      }
+    ]
+  },
+  "failure_missing_fixture_arg": "./applied-labs/r34-t040/does-not-exist.json",
+  "deliberate_wrong_result_mutation": "Allow rejected actions to call StubExecutor in temp copy and run unittest"
+}
