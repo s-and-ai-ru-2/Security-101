@@ -1,0 +1,66 @@
+{
+  "simulation": true,
+  "description": "Local deterministic fixture scenarios for classifying CIA triad impacts (Confidentiality, Integrity, Availability).",
+  "scenarios": [
+    {
+      "scenario_id": "payroll-read-exposure",
+      "asset": "HR Payroll Export",
+      "description": "An unauthorized user reads an exposed salary file without changing records or disrupting service.",
+      "events": {
+        "unauthorized_reading": true,
+        "altered_records": false,
+        "unavailable_service": false
+      }
+    },
+    {
+      "scenario_id": "dmv-record-tampering",
+      "asset": "Driver License Record",
+      "description": "An attacker alters a date-of-birth field in a licensing database while the system remains online and no bulk data is exfiltrated.",
+      "events": {
+        "unauthorized_reading": false,
+        "altered_records": true,
+        "unavailable_service": false
+      }
+    },
+    {
+      "scenario_id": "ddos-portal-outage",
+      "asset": "Student Login Portal",
+      "description": "A volumetric DDoS flood makes the portal unreachable for legitimate users without reading or altering stored records.",
+      "events": {
+        "unauthorized_reading": false,
+        "altered_records": false,
+        "unavailable_service": true
+      }
+    },
+    {
+      "scenario_id": "admin-token-abuse",
+      "asset": "Customer Billing API",
+      "description": "A stolen session token lets an attacker read private billing profiles and alter payout destinations while the API stays online.",
+      "events": {
+        "unauthorized_reading": true,
+        "altered_records": true,
+        "unavailable_service": false
+      }
+    },
+    {
+      "scenario_id": "ransomware-clinic-lockout",
+      "asset": "Clinic Scheduling System",
+      "description": "Ransomware exfiltrates patient schedules, overwrites database records with ciphertext, and renders the scheduling service unavailable.",
+      "events": {
+        "unauthorized_reading": true,
+        "altered_records": true,
+        "unavailable_service": true
+      }
+    },
+    {
+      "scenario_id": "blocked-port-scan",
+      "asset": "Perimeter Web Gateway",
+      "description": "A perimeter firewall drops an automated port scan before any data is read, altered, or interrupted.",
+      "events": {
+        "unauthorized_reading": false,
+        "altered_records": false,
+        "unavailable_service": false
+      }
+    }
+  ]
+}
