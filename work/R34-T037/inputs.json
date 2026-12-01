@@ -1,0 +1,38 @@
+{
+  "worked_fixture": {
+    "simulation": true,
+    "description": "Three fictional risk-management scenarios tied to Lesson 1.3 (Understanding risk management), exercising a missing-asset failure, recovery on the next valid input, and an unrelated-control review flag.",
+    "scenarios": [
+      {
+        "scenario_id": "scn-01-missing-asset",
+        "lesson_section": "Assessing security risks - Identify Assets and Threats",
+        "asset": "",
+        "threat": "ransomware_encryption",
+        "control": "offline_immutable_backups",
+        "residual_risk": "medium - 24-hour recovery point objective accepted by clinic operations"
+      },
+      {
+        "scenario_id": "scn-02-valid-recovery",
+        "lesson_section": "Types of security controls - Technical Controls",
+        "asset": "Customer Financial Database",
+        "threat": "credential_stuffing",
+        "control": "mfa_authentication",
+        "residual_risk": "low - stolen passwords alone fail without second factor; token phishing remains for human review"
+      },
+      {
+        "scenario_id": "scn-03-unrelated-control",
+        "lesson_section": "Types of security controls - Physical vs Technical Controls",
+        "asset": "Student Enrollment Web Portal",
+        "threat": "sql_injection",
+        "control": "surveillance_cameras",
+        "residual_risk": "high - physical video cameras do not sanitize database queries"
+      }
+    ]
+  },
+  "boundary_empty_scenarios": {
+    "simulation": true,
+    "scenarios": []
+  },
+  "failure_missing_fixture_arg": "./applied-labs/r34-t037/does-not-exist.json",
+  "deliberate_wrong_result_mutation": "Return 'pass' instead of 'review' when control is unrelated to threat in temp copy and run unittest"
+}
