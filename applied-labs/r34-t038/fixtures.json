@@ -1,0 +1,28 @@
+{
+  "simulation": true,
+  "description": "Local offline IPv4 CIDR allowlist classification fixture using RFC 5737 documentation IP ranges (no network scanning).",
+  "allowlist_cidr": "192.0.2.0/24",
+  "boundary_policy": "include_subnet_bounds",
+  "samples": [
+    {
+      "sample_id": "test-net-1-host",
+      "address": "192.0.2.1",
+      "note": "Documentation host inside 192.0.2.0/24"
+    },
+    {
+      "sample_id": "test-net-2-host",
+      "address": "198.51.100.1",
+      "note": "Documentation host outside 192.0.2.0/24"
+    },
+    {
+      "sample_id": "subnet-last-unicast",
+      "address": "192.0.2.254",
+      "note": "Upper unicast host boundary inside 192.0.2.0/24"
+    },
+    {
+      "sample_id": "next-subnet-start",
+      "address": "192.0.3.0",
+      "note": "First address outside upper bound of 192.0.2.0/24"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "task": "R34-T038",
+  "tool_versions": {
+    "python3": "3.9.6 (default, Aug 25 2026, 21:26:21)  [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "worked_example_matches_lesson",
+      "category": "normal",
+      "command": "python3 ./applied-labs/r34-t038/example.py",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "allowlist_cidr": "192.0.2.0/24",
+        "boundary_policy": "include_subnet_bounds",
+        "results": [
+          {
+            "sample_id": "test-net-1-host",
+            "address": "192.0.2.1",
+            "allowlist_cidr": "192.0.2.0/24",
+            "boundary_policy": "include_subnet_bounds",
+            "in_cidr": true,
+            "is_boundary_reserved": false,
+            "allowed": true,
+            "decision": "allow",
+            "simulation": true
+          },
+          {
+            "sample_id": "test-net-2-host",
+            "address": "198.51.100.1",
+            "allowlist_cidr": "192.0.2.0/24",
+            "boundary_policy": "include_subnet_bounds",
+            "in_cidr": false,
+            "is_boundary_reserved": false,
+            "allowed": false,
+            "decision": "deny",
+            "simulation": true
+          },
+          {
+            "sample_id": "subnet-last-unicast",
+            "address": "192.0.2.254",
+            "allowlist_cidr": "192.0.2.0/24",
+            "boundary_policy": "include_subnet_bounds",
+            "in_cidr": true,
+            "is_boundary_reserved": false,
+            "allowed": true,
+            "decision": "allow",
+            "simulation": true
+          },
+          {
+            "sample_id": "next-subnet-start",
+            "address": "192.0.3.0",
+            "allowlist_cidr": "192.0.2.0/24",
+            "boundary_policy": "include_subnet_bounds",
+            "in_cidr": false,
+            "is_boundary_reserved": false,
+            "allowed": false,
+            "decision": "deny",
+            "simulation": true
+          }
+        ]
+      },
+      "actual": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "allowlist_cidr": "192.0.2.0/24",
+        "boundary_policy": "include_subnet_bounds",
+        "results": [
+          {
+            "sample_id": "test-net-1-host",
+            "address": "192.0.2.1",
+            "allowlist_cidr": "192.0.2.0/24",
+            "boundary_policy": "include_subnet_bounds",
+            "in_cidr": true,
+            "is_boundary_reserved": false,
+            "allowed": true,
+            "decision": "allow",
+            "simulation": true
+          },
+          {
+            "sample_id": "test-net-2-host",
+            "address": "198.51.100.1",
+            "allowlist_cidr": "192.0.2.0/24",
+            "boundary_policy": "include_subnet_bounds",
+            "in_cidr": false,
+            "is_boundary_reserved": false,
+            "allowed": false,
+            "decision": "deny",
+            "simulation": true
+          },
+          {
+            "sample_id": "subnet-last-unicast",
+            "address": "192.0.2.254",
+            "allowlist_cidr": "192.0.2.0/24",
+            "boundary_policy": "include_subnet_bounds",
+            "in_cidr": true,
+            "is_boundary_reserved": false,
+            "allowed": true,
+            "decision": "allow",
+            "simulation": true
+          },
+          {
+            "sample_id": "next-subnet-start",
+            "address": "192.0.3.0",
+            "allowlist_cidr": "192.0.2.0/24",
+            "boundary_policy": "include_subnet_bounds",
+            "in_cidr": false,
+            "is_boundary_reserved": false,
+            "allowed": false,
+            "decision": "deny",
+            "simulation": true
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_unicast_hosts_only_policy",
+      "category": "boundary",
+      "command": "python3 ./applied-labs/r34-t038/example.py --fixture <boundary.json>",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": [
+        "deny",
+        "allow",
+        "allow",
+        "deny"
+      ],
+      "actual": [
+        "deny",
+        "allow",
+        "allow",
+        "deny"
+      ],
+      "passed": true
+    },
+    {
+      "name": "failure_malformed_ip_exits_nonzero",
+      "category": "failure",
+      "command": "python3 ./applied-labs/r34-t038/example.py --fixture <bad_ip.json>",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Malformed IP address error and non-zero exit",
+      "actual": "Error: Malformed IP address '999.0.2.1': '999.0.2.1' does not appear to be an IPv4 or IPv6 address",
+      "passed": true
+    },
+    {
+      "name": "applied_question_test_applied_q1_predict_output_in_and_out_of_cidr",
+      "category": "applied_question",
+      "command": "python3 -m unittest applied-labs/r34-t038/test_example.py -k test_applied_q1_predict_output_in_and_out_of_cidr",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": "Ran 1 test and OK",
+      "actual": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "passed": true
+    },
+    {
+      "name": "applied_question_test_applied_q2_diagnose_failure_malformed_ip_and_non_strict_cidr",
+      "category": "applied_question",
+      "command": "python3 -m unittest applied-labs/r34-t038/test_example.py -k test_applied_q2_diagnose_failure_malformed_ip_and_non_strict_cidr",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": "Ran 1 test and OK",
+      "actual": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "passed": true
+    },
+    {
+      "name": "applied_question_test_applied_q3_choose_boundary_policy_network_and_broadcast",
+      "category": "applied_question",
+      "command": "python3 -m unittest applied-labs/r34-t038/test_example.py -k test_applied_q3_choose_boundary_policy_network_and_broadcast",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": "Ran 1 test and OK",
+      "actual": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+      "passed": true
+    },
+    {
+      "name": "unittest_discover_nonzero_count_passes",
+      "category": "regression",
+      "command": "python3 -m unittest discover -s ./applied-labs/r34-t038 -p \"test_*.py\" -v",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": "Nonzero test count (> 0) and OK",
+      "actual": {
+        "test_count": 6,
+        "output": "test_applied_q1_predict_output_in_and_out_of_cidr (test_example.TestCIDRAllowlistClassifier)\nQ1 (Predict an output): 192.0.2.1 is allowed; 198.51.100.1 is denied. ... ok\ntest_applied_q2_diagnose_failure_malformed_ip_and_non_strict_cidr (test_example.TestCIDRAllowlistClassifier)\nQ2 (Diagnose a failure): out-of-range octet and host bits in CIDR raise ValueError. ... ok\ntest_applied_q3_choose_boundary_policy_network_and_broadcast (test_example.TestCIDRAllowlistClassifier)\nQ3 (Choose a boundary policy): unicast_hosts_only denies .0/.255; include_subnet_bounds allows them. ... ok\ntest_boundary_empty_samples_and_ipv6_vs_ipv4_denied (test_example.TestCIDRAllowlistClassifier) ... ok\ntest_failure_cli_malformed_fixture_and_missing_file (test_example.TestCIDRAllowlistClassifier) ... ok\ntest_worked_lesson_example_regression_cli (test_example.TestCIDRAllowlistClassifier)\nExecute the exact worked lesson invocation in a fresh process and verify output. ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.084s\n\nOK"
+      },
+      "passed": true
+    },
+    {
+      "name": "deliberate_wrong_result_fails_unittest",
+      "category": "failure_detection",
+      "command": "python3 -m unittest discover -s <mutated_temp_copy> -p 'test_*.py'",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Non-zero exit and FAILED output when out-of-CIDR IP is allowed",
+      "actual": "F..F.F\n======================================================================\nFAIL: test_applied_q1_predict_output_in_and_out_of_cidr (test_example.TestCIDRAllowlistClassifier)\nQ1 (Predict an output): 192.0.2.1 is allowed; 198.51.100.1 is denied.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp7254umwp/r34-t038/test_example.py\", line 81, in test_applied_q1_predict_output_in_and_out_of_cidr\n    self.assertFalse(denied[\"allowed\"])\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_boundary_empty_samples_and_ipv6_vs_ipv4_denied (test_example.TestCIDRAllowlistClassifier)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp7254umwp/r34-t038/test_example.py\", line 120, in test_boundary_empty_samples_and_ipv6_vs_ipv4_denied\n    self.assertFalse(ipv6_against_v4[\"allowed\"])\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_worked_lesson_example_regression_cli (test_example.TestCIDRAllowlistClassifier)\nExecute the exact worked lesson invocation in a fresh process and verify output.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp7254umwp/r34-t038/test_example.py\", line 133, in test_worked_lesson_example_regression_cli\n    self.assertEqual(actual, EXPECTED_WORKED_OUTPUT)\nAssertionError: {'sim[569 chars]ed': True, 'decision': 'allow', 'simulation': [495 chars]ue}]} != {'sim[569 chars]ed': False, 'decision': 'deny', 'simulation': [495 chars]ue}]}\nDiff is 2104 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 6 tests in 0.065s\n\nFAILED (failures=3)",
+      "passed": true
+    }
+  ]
+}

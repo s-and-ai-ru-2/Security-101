@@ -1,0 +1,65 @@
+{
+  "worked_fixture": {
+    "simulation": true,
+    "description": "Local offline IPv4 CIDR allowlist classification fixture using RFC 5737 documentation IP ranges (no network scanning).",
+    "allowlist_cidr": "192.0.2.0/24",
+    "boundary_policy": "include_subnet_bounds",
+    "samples": [
+      {
+        "sample_id": "test-net-1-host",
+        "address": "192.0.2.1",
+        "note": "Documentation host inside 192.0.2.0/24"
+      },
+      {
+        "sample_id": "test-net-2-host",
+        "address": "198.51.100.1",
+        "note": "Documentation host outside 192.0.2.0/24"
+      },
+      {
+        "sample_id": "subnet-last-unicast",
+        "address": "192.0.2.254",
+        "note": "Upper unicast host boundary inside 192.0.2.0/24"
+      },
+      {
+        "sample_id": "next-subnet-start",
+        "address": "192.0.3.0",
+        "note": "First address outside upper bound of 192.0.2.0/24"
+      }
+    ]
+  },
+  "boundary_unicast_policy_fixture": {
+    "simulation": true,
+    "allowlist_cidr": "192.0.2.0/24",
+    "boundary_policy": "unicast_hosts_only",
+    "samples": [
+      {
+        "sample_id": "net-addr",
+        "address": "192.0.2.0"
+      },
+      {
+        "sample_id": "first-host",
+        "address": "192.0.2.1"
+      },
+      {
+        "sample_id": "last-host",
+        "address": "192.0.2.254"
+      },
+      {
+        "sample_id": "broadcast-addr",
+        "address": "192.0.2.255"
+      }
+    ]
+  },
+  "failure_malformed_ip_fixture": {
+    "simulation": true,
+    "allowlist_cidr": "192.0.2.0/24",
+    "samples": [
+      {
+        "sample_id": "bad-octet",
+        "address": "999.0.2.1"
+      }
+    ]
+  },
+  "failure_missing_fixture_arg": "./applied-labs/r34-t038/does-not-exist.json",
+  "deliberate_wrong_result_mutation": "Force allowed=True regardless of CIDR membership in temp copy and run unittest"
+}
