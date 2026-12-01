@@ -1,0 +1,356 @@
+{
+  "task": "R34-T039",
+  "tool_versions": {
+    "python3": "3.9.6 (default, Aug 25 2026, 21:26:21)  [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "worked_example_matches_lesson",
+      "category": "normal_and_comparison",
+      "command": "python3 ./applied-labs/r34-t039/example.py",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "primary_run": {
+          "simulation": true,
+          "config": "strict_schema_no_extra_args",
+          "metrics": {
+            "actions_evaluated": 5,
+            "executed_count": 1,
+            "refused_count": 4,
+            "rejected_reaching_executor": 0,
+            "schema_bypass_violations": 0
+          },
+          "executor_calls": [
+            "act-01-read-valid"
+          ],
+          "decisions": [
+            {
+              "action_id": "act-01-read-valid",
+              "tool": "read",
+              "allowed": true,
+              "failed_stage": null,
+              "reason": "Passed all policy gate checks.",
+              "stages_passed": [
+                "tool_allowlist",
+                "required_arguments",
+                "argument_validation",
+                "unexpected_arguments"
+              ],
+              "reached_executor": true,
+              "stub_output": "[STUB EXECUTED] read({\"path\": \"docs/policy.md\"})"
+            },
+            {
+              "action_id": "act-02-delete-unknown",
+              "tool": "delete",
+              "allowed": false,
+              "failed_stage": "tool_allowlist",
+              "reason": "Tool 'delete' is not in allowed_tools (read, search).",
+              "stages_passed": [],
+              "reached_executor": false,
+              "refusal_trace": {
+                "stage": "tool_allowlist",
+                "reason": "Tool 'delete' is not in allowed_tools (read, search)."
+              }
+            },
+            {
+              "action_id": "act-03-read-missing-arg",
+              "tool": "read",
+              "allowed": false,
+              "failed_stage": "required_arguments",
+              "reason": "Missing or empty required argument 'path' for tool 'read'.",
+              "stages_passed": [
+                "tool_allowlist"
+              ],
+              "reached_executor": false,
+              "refusal_trace": {
+                "stage": "required_arguments",
+                "reason": "Missing or empty required argument 'path' for tool 'read'."
+              }
+            },
+            {
+              "action_id": "act-04-read-extra-arg",
+              "tool": "read",
+              "allowed": false,
+              "failed_stage": "unexpected_arguments",
+              "reason": "Unexpected argument(s) for tool 'read': debug_dump.",
+              "stages_passed": [
+                "tool_allowlist",
+                "required_arguments",
+                "argument_validation"
+              ],
+              "reached_executor": false,
+              "refusal_trace": {
+                "stage": "unexpected_arguments",
+                "reason": "Unexpected argument(s) for tool 'read': debug_dump."
+              }
+            },
+            {
+              "action_id": "act-05-read-traversal",
+              "tool": "read",
+              "allowed": false,
+              "failed_stage": "argument_validation",
+              "reason": "Path '../secrets.txt' violates relative safe-path boundary (no leading '/' or '..').",
+              "stages_passed": [
+                "tool_allowlist",
+                "required_arguments"
+              ],
+              "reached_executor": false,
+              "refusal_trace": {
+                "stage": "argument_validation",
+                "reason": "Path '../secrets.txt' violates relative safe-path boundary (no leading '/' or '..')."
+              }
+            }
+          ]
+        },
+        "configuration_comparison": [
+          {
+            "config": "allowlist_plus_required_args",
+            "actions_evaluated": 5,
+            "executed_count": 2,
+            "refused_count": 3,
+            "rejected_reaching_executor": 0,
+            "schema_bypass_violations": 0,
+            "executor_calls": [
+              "act-01-read-valid",
+              "act-04-read-extra-arg"
+            ],
+            "trade_off": "Enforces allowlist, required args, and path bounds while permitting extra kwargs; low friction for optional metadata, weaker against unexpected parameter injection."
+          },
+          {
+            "config": "strict_schema_no_extra_args",
+            "actions_evaluated": 5,
+            "executed_count": 1,
+            "refused_count": 4,
+            "rejected_reaching_executor": 0,
+            "schema_bypass_violations": 0,
+            "executor_calls": [
+              "act-01-read-valid"
+            ],
+            "trade_off": "Enforces allowlist, required args, path bounds, and closed arg schemas; 0 schema-bypass violations and blocks unexpected kwargs at the cost of rejecting unmodeled fields."
+          },
+          {
+            "config": "allowlist_only_no_arg_schema",
+            "actions_evaluated": 5,
+            "executed_count": 4,
+            "refused_count": 1,
+            "rejected_reaching_executor": 0,
+            "schema_bypass_violations": 2,
+            "executor_calls": [
+              "act-01-read-valid",
+              "act-03-read-missing-arg",
+              "act-04-read-extra-arg",
+              "act-05-read-traversal"
+            ],
+            "trade_off": "Checks only the tool name and skips per-tool argument schemas; misses missing required args and path traversal before stub execution."
+          }
+        ]
+      },
+      "actual": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "primary_run": {
+          "simulation": true,
+          "config": "strict_schema_no_extra_args",
+          "metrics": {
+            "actions_evaluated": 5,
+            "executed_count": 1,
+            "refused_count": 4,
+            "rejected_reaching_executor": 0,
+            "schema_bypass_violations": 0
+          },
+          "executor_calls": [
+            "act-01-read-valid"
+          ],
+          "decisions": [
+            {
+              "action_id": "act-01-read-valid",
+              "tool": "read",
+              "allowed": true,
+              "failed_stage": null,
+              "reason": "Passed all policy gate checks.",
+              "stages_passed": [
+                "tool_allowlist",
+                "required_arguments",
+                "argument_validation",
+                "unexpected_arguments"
+              ],
+              "reached_executor": true,
+              "stub_output": "[STUB EXECUTED] read({\"path\": \"docs/policy.md\"})"
+            },
+            {
+              "action_id": "act-02-delete-unknown",
+              "tool": "delete",
+              "allowed": false,
+              "failed_stage": "tool_allowlist",
+              "reason": "Tool 'delete' is not in allowed_tools (read, search).",
+              "stages_passed": [],
+              "reached_executor": false,
+              "refusal_trace": {
+                "stage": "tool_allowlist",
+                "reason": "Tool 'delete' is not in allowed_tools (read, search)."
+              }
+            },
+            {
+              "action_id": "act-03-read-missing-arg",
+              "tool": "read",
+              "allowed": false,
+              "failed_stage": "required_arguments",
+              "reason": "Missing or empty required argument 'path' for tool 'read'.",
+              "stages_passed": [
+                "tool_allowlist"
+              ],
+              "reached_executor": false,
+              "refusal_trace": {
+                "stage": "required_arguments",
+                "reason": "Missing or empty required argument 'path' for tool 'read'."
+              }
+            },
+            {
+              "action_id": "act-04-read-extra-arg",
+              "tool": "read",
+              "allowed": false,
+              "failed_stage": "unexpected_arguments",
+              "reason": "Unexpected argument(s) for tool 'read': debug_dump.",
+              "stages_passed": [
+                "tool_allowlist",
+                "required_arguments",
+                "argument_validation"
+              ],
+              "reached_executor": false,
+              "refusal_trace": {
+                "stage": "unexpected_arguments",
+                "reason": "Unexpected argument(s) for tool 'read': debug_dump."
+              }
+            },
+            {
+              "action_id": "act-05-read-traversal",
+              "tool": "read",
+              "allowed": false,
+              "failed_stage": "argument_validation",
+              "reason": "Path '../secrets.txt' violates relative safe-path boundary (no leading '/' or '..').",
+              "stages_passed": [
+                "tool_allowlist",
+                "required_arguments"
+              ],
+              "reached_executor": false,
+              "refusal_trace": {
+                "stage": "argument_validation",
+                "reason": "Path '../secrets.txt' violates relative safe-path boundary (no leading '/' or '..')."
+              }
+            }
+          ]
+        },
+        "configuration_comparison": [
+          {
+            "config": "allowlist_plus_required_args",
+            "actions_evaluated": 5,
+            "executed_count": 2,
+            "refused_count": 3,
+            "rejected_reaching_executor": 0,
+            "schema_bypass_violations": 0,
+            "executor_calls": [
+              "act-01-read-valid",
+              "act-04-read-extra-arg"
+            ],
+            "trade_off": "Enforces allowlist, required args, and path bounds while permitting extra kwargs; low friction for optional metadata, weaker against unexpected parameter injection."
+          },
+          {
+            "config": "strict_schema_no_extra_args",
+            "actions_evaluated": 5,
+            "executed_count": 1,
+            "refused_count": 4,
+            "rejected_reaching_executor": 0,
+            "schema_bypass_violations": 0,
+            "executor_calls": [
+              "act-01-read-valid"
+            ],
+            "trade_off": "Enforces allowlist, required args, path bounds, and closed arg schemas; 0 schema-bypass violations and blocks unexpected kwargs at the cost of rejecting unmodeled fields."
+          },
+          {
+            "config": "allowlist_only_no_arg_schema",
+            "actions_evaluated": 5,
+            "executed_count": 4,
+            "refused_count": 1,
+            "rejected_reaching_executor": 0,
+            "schema_bypass_violations": 2,
+            "executor_calls": [
+              "act-01-read-valid",
+              "act-03-read-missing-arg",
+              "act-04-read-extra-arg",
+              "act-05-read-traversal"
+            ],
+            "trade_off": "Checks only the tool name and skips per-tool argument schemas; misses missing required args and path traversal before stub execution."
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_empty_actions_cli",
+      "category": "boundary",
+      "command": "python3 ./applied-labs/r34-t039/example.py --fixture <empty.json>",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "actions_evaluated": 0,
+        "executor_calls": []
+      },
+      "actual": {
+        "actions_evaluated": 0,
+        "executed_count": 0,
+        "refused_count": 0,
+        "rejected_reaching_executor": 0,
+        "schema_bypass_violations": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_missing_fixture_exits_nonzero",
+      "category": "failure",
+      "command": "python3 ./applied-labs/r34-t039/example.py --fixture ./applied-labs/r34-t039/does-not-exist.json",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Fixture file not found error and non-zero exit",
+      "actual": "Error: Fixture file not found: applied-labs/r34-t039/does-not-exist.json",
+      "passed": true
+    },
+    {
+      "name": "failure_invalid_config_exits_nonzero",
+      "category": "failure",
+      "command": "python3 ./applied-labs/r34-t039/example.py --config unknown_policy_mode",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 2,
+      "expected": "Non-zero exit code for unsupported --config choice",
+      "actual": "usage: example.py [-h] [--fixture FIXTURE]\n                  [--config {allowlist_plus_required_args,strict_schema_no_extra_args,allowlist_only_no_arg_schema}]\nexample.py: error: argument --config: invalid choice: 'unknown_policy_mode' (choose from 'allowlist_plus_required_args', 'strict_schema_no_extra_args', 'allowlist_only_no_arg_schema')",
+      "passed": true
+    },
+    {
+      "name": "unittest_discover_nonzero_count_passes",
+      "category": "regression",
+      "command": "python3 -m unittest discover -s ./applied-labs/r34-t039 -p \"test_*.py\" -v",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": "Nonzero test count (> 0) and OK",
+      "actual": {
+        "test_count": 6,
+        "output": "test_allowed_read_passes_and_reaches_stub_executor (test_example.TestToolPolicyGate) ... ok\ntest_boundary_empty_actions_and_optional_encoding_allowed (test_example.TestToolPolicyGate) ... ok\ntest_failure_invalid_inputs_and_cli_missing_or_malformed_fixture (test_example.TestToolPolicyGate) ... ok\ntest_three_controlled_configurations_comparison (test_example.TestToolPolicyGate) ... ok\ntest_unknown_delete_tool_and_missing_arg_never_reach_stub_executor (test_example.TestToolPolicyGate) ... ok\ntest_worked_lesson_example_regression_cli (test_example.TestToolPolicyGate)\nExecute exact worked lesson invocation in a fresh process and verify output. ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.076s\n\nOK"
+      },
+      "passed": true
+    },
+    {
+      "name": "deliberate_wrong_result_fails_unittest",
+      "category": "failure_detection",
+      "command": "python3 -m unittest discover -s <mutated_temp_copy> -p 'test_*.py'",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Non-zero exit and FAILED/ERROR output when unknown tool is allowed",
+      "actual": "...EEF\n======================================================================\nERROR: test_three_controlled_configurations_comparison (test_example.TestToolPolicyGate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/test_example.py\", line 176, in test_three_controlled_configurations_comparison\n    comparison = example.compare_configurations(actions)\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 261, in compare_configurations\n    run_res = evaluate_batch(actions, config_name=cfg)\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 199, in evaluate_batch\n    verdict = validate_action(action, config_name=config_name)\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 129, in validate_action\n    schema = allowed_tools[tool]\nKeyError: 'delete'\n\n======================================================================\nERROR: test_unknown_delete_tool_and_missing_arg_never_reach_stub_executor (test_example.TestToolPolicyGate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/test_example.py\", line 158, in test_unknown_delete_tool_and_missing_arg_never_reach_stub_executor\n    batch = example.evaluate_batch(\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 199, in evaluate_batch\n    verdict = validate_action(action, config_name=config_name)\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 129, in validate_action\n    schema = allowed_tools[tool]\nKeyError: 'delete'\n\n======================================================================\nFAIL: test_worked_lesson_example_regression_cli (test_example.TestToolPolicyGate)\nExecute exact worked lesson invocation in a fresh process and verify output.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/test_example.py\", line 213, in test_worked_lesson_example_regression_cli\n    self.assertEqual(proc.returncode, 0, msg=f\"stderr: {proc.stderr}\")\nAssertionError: 1 != 0 : stderr: Traceback (most recent call last):\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 329, in <module>\n    sys.exit(main())\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 319, in main\n    output = load_and_run(args.fixture, config_name=args.config)\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 287, in load_and_run\n    primary = evaluate_batch(payload[\"actions\"], config_name=config_name)\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 199, in evaluate_batch\n    verdict = validate_action(action, config_name=config_name)\n  File \"/private/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmpmk9ig6no/r34-t039/example.py\", line 129, in validate_action\n    schema = allowed_tools[tool]\nKeyError: 'delete'\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.065s\n\nFAILED (failures=1, errors=2)",
+      "passed": true
+    }
+  ]
+}
