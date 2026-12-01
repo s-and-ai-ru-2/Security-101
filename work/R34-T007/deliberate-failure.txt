@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: runTest (__main__.T.runTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 1, in <lambda>
+    import unittest; T=type("T",(unittest.TestCase,),{"runTest":lambda self:self.fail("deliberate assertion failure")}); result=unittest.TextTestRunner().run(unittest.TestSuite([T()])); raise SystemExit(not result.wasSuccessful())
+                                                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: deliberate assertion failure
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+Exit code: 1

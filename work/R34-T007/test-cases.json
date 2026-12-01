@@ -1,0 +1,14 @@
+[
+  {
+    "name": "complete phishing scenario",
+    "expected": "PASS"
+  },
+  {
+    "name": "ransomware scenario missing asset",
+    "expected": "FAIL"
+  },
+  {
+    "name": "SQL injection with unrelated control",
+    "expected": "REVIEW"
+  }
+]

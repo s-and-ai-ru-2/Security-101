@@ -1,0 +1,3 @@
+Fake password reset: PASS
+Unprotected customer records: FAIL
+Unsafe database input: REVIEW

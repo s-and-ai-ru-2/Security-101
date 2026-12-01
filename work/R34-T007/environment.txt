@@ -1,0 +1,5 @@
+Python 3.14.6
+git version 2.54.0 (Apple Git-157)
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
