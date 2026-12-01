@@ -1,0 +1,189 @@
+{
+  "task": "R34-T036",
+  "tool_versions": {
+    "python3": "3.9.6 (default, Aug 25 2026, 21:26:21)  [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "worked_example_matches_lesson",
+      "category": "normal",
+      "command": "python3 ./applied-labs/r34-t036/example.py",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "results": [
+          {
+            "scenario_id": "payroll-read-exposure",
+            "asset": "HR Payroll Export",
+            "impacts": [
+              "confidentiality"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "dmv-record-tampering",
+            "asset": "Driver License Record",
+            "impacts": [
+              "integrity"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "ddos-portal-outage",
+            "asset": "Student Login Portal",
+            "impacts": [
+              "availability"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "admin-token-abuse",
+            "asset": "Customer Billing API",
+            "impacts": [
+              "confidentiality",
+              "integrity"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "ransomware-clinic-lockout",
+            "asset": "Clinic Scheduling System",
+            "impacts": [
+              "confidentiality",
+              "integrity",
+              "availability"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "blocked-port-scan",
+            "asset": "Perimeter Web Gateway",
+            "impacts": [],
+            "simulation": true
+          }
+        ]
+      },
+      "actual": {
+        "simulation": true,
+        "fixture": "fixtures.json",
+        "results": [
+          {
+            "scenario_id": "payroll-read-exposure",
+            "asset": "HR Payroll Export",
+            "impacts": [
+              "confidentiality"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "dmv-record-tampering",
+            "asset": "Driver License Record",
+            "impacts": [
+              "integrity"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "ddos-portal-outage",
+            "asset": "Student Login Portal",
+            "impacts": [
+              "availability"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "admin-token-abuse",
+            "asset": "Customer Billing API",
+            "impacts": [
+              "confidentiality",
+              "integrity"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "ransomware-clinic-lockout",
+            "asset": "Clinic Scheduling System",
+            "impacts": [
+              "confidentiality",
+              "integrity",
+              "availability"
+            ],
+            "simulation": true
+          },
+          {
+            "scenario_id": "blocked-port-scan",
+            "asset": "Perimeter Web Gateway",
+            "impacts": [],
+            "simulation": true
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_empty_scenarios_cli",
+      "category": "boundary",
+      "command": "python3 ./applied-labs/r34-t036/example.py --fixture <empty.json>",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": {
+        "simulation": true,
+        "fixture": "empty.json",
+        "results": []
+      },
+      "actual": {
+        "simulation": true,
+        "fixture": "empty.json",
+        "results": []
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_non_bool_flag_exits_nonzero",
+      "category": "failure",
+      "command": "python3 ./applied-labs/r34-t036/example.py --fixture <bad_flag.json>",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Error message mentioning boolean requirement and non-zero exit",
+      "actual": "Error: Scenario 'invalid-flag-type' event flag 'unauthorized_reading' must be a boolean, got str.",
+      "passed": true
+    },
+    {
+      "name": "failure_missing_fixture_exits_nonzero",
+      "category": "failure",
+      "command": "python3 ./applied-labs/r34-t036/example.py --fixture ./applied-labs/r34-t036/does-not-exist.json",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Fixture file not found error and non-zero exit",
+      "actual": "Error: Fixture file not found: applied-labs/r34-t036/does-not-exist.json",
+      "passed": true
+    },
+    {
+      "name": "unittest_discover_nonzero_count_passes",
+      "category": "regression",
+      "command": "python3 -m unittest discover -s ./applied-labs/r34-t036 -p \"test_*.py\" -v",
+      "expected_returncode": 0,
+      "actual_returncode": 0,
+      "expected": "Nonzero test count (> 0) and OK",
+      "actual": {
+        "test_count": 8,
+        "output": "test_boundary_no_impact_and_empty_list (test_example.TestCIATriadClassification) ... ok\ntest_failure_cli_missing_and_malformed_fixture (test_example.TestCIATriadClassification) ... ok\ntest_failure_missing_and_invalid_fields (test_example.TestCIATriadClassification) ... ok\ntest_multi_impact_combinations_preserve_all_labels (test_example.TestCIATriadClassification) ... ok\ntest_single_impact_availability (test_example.TestCIATriadClassification) ... ok\ntest_single_impact_confidentiality (test_example.TestCIATriadClassification) ... ok\ntest_single_impact_integrity (test_example.TestCIATriadClassification) ... ok\ntest_worked_lesson_example_regression_cli (test_example.TestCIATriadClassification)\nExecute the exact worked lesson invocation in a fresh process and verify exact output. ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.066s\n\nOK"
+      },
+      "passed": true
+    },
+    {
+      "name": "deliberate_wrong_result_fails_unittest",
+      "category": "failure_detection",
+      "command": "python3 -m unittest discover -s <mutated_temp_copy> -p 'test_*.py'",
+      "expected_returncode": "!= 0",
+      "actual_returncode": 1,
+      "expected": "Non-zero exit and FAILED output when label mapping is wrong",
+      "actual": "...F.F.F\n======================================================================\nFAIL: test_multi_impact_combinations_preserve_all_labels (test_example.TestCIATriadClassification)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp7amlrhmv/r34-t036/test_example.py\", line 119, in test_multi_impact_combinations_preserve_all_labels\n    self.assertEqual(ci_result[\"impacts\"], [\"confidentiality\", \"integrity\"])\nAssertionError: Lists differ: ['integrity', 'integrity'] != ['confidentiality', 'integrity']\n\nFirst differing element 0:\n'integrity'\n'confidentiality'\n\n- ['integrity', 'integrity']\n?      ^^^\n\n+ ['confidentiality', 'integrity']\n?   ++++ ++  ^^^\n\n\n======================================================================\nFAIL: test_single_impact_confidentiality (test_example.TestCIATriadClassification)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp7amlrhmv/r34-t036/test_example.py\", line 76, in test_single_impact_confidentiality\n    self.assertEqual(result[\"impacts\"], [\"confidentiality\"])\nAssertionError: Lists differ: ['integrity'] != ['confidentiality']\n\nFirst differing element 0:\n'integrity'\n'confidentiality'\n\n- ['integrity']\n+ ['confidentiality']\n\n======================================================================\nFAIL: test_worked_lesson_example_regression_cli (test_example.TestCIATriadClassification)\nExecute the exact worked lesson invocation in a fresh process and verify exact output.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/pn/40xycn3n6ps3xl5lm063yj8h0000gn/T/tmp7amlrhmv/r34-t036/test_example.py\", line 188, in test_worked_lesson_example_regression_cli\n    self.assertEqual(actual, EXPECTED_WORKED_OUTPUT)\nAssertionError: {'sim[135 chars]': ['integrity'], 'simulation': True}, {'scena[625 chars]ue}]} != {'sim[135 chars]': ['confidentiality'], 'simulation': True}, {[643 chars]ue}]}\nDiff is 1638 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 8 tests in 0.065s\n\nFAILED (failures=3)",
+      "passed": true
+    }
+  ]
+}
